@@ -67,7 +67,7 @@ const ViewCV = () => {
                   {t("cerrar")}
                 </button>
               </div>
-              <iframe src="/CVO - Danilo.pdf" title="CV Danilo Mercado" />
+              <iframe src="/CV-Danilo-Mercado.pdf" title="CV Danilo Mercado" />
             </div>
           </div>,
           document.body,

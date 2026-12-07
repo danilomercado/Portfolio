@@ -2,13 +2,21 @@ import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { IconBrandGithub } from "@tabler/icons-react";
 import { spring, stepSpring } from "../../lib/spring";
+import CaseStudy from "../caseStudy/CaseStudy";
 
+// site = web de un cliente en producción (repo privado) · demo = proyecto propio para probar · github = repo público.
+// shots = capturas del caso completo (botón "Ver caso").
+// Cada botón aparece solo si el proyecto tiene ese dato. El orden de la lista es el orden del mazo.
 const DATA = [
-  { id: 0, key: "OdooAgent", title: "Odoo AI Agent", github: "https://github.com/danilomercado/Odoo-AI-Agent", image: "/img/odoo.webp", tags: ["Python", "LangChain", "XML-RPC", "PostgreSQL"] },
-  { id: 1, key: "YumeTrack", title: "YumeTrack", github: "https://github.com/danilomercado/YumeTrack", image: "/img/yumePort.webp", tags: ["React", "Tailwind CSS", ".NET", "PostgreSQL", "Entity Framework", "JWT"] },
-  { id: 2, key: "ArmaF5", title: "ArmaF5", github: "https://github.com/danilomercado/FUTBOL5", image: "/img/f5Port.webp", tags: ["React", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "Prisma", "JWT"] },
-  { id: 3, key: "CanchaYa", title: "CanchaYa", github: "https://github.com/danilomercado/CanchaYa.git", image: "/img/canchaya.webp", tags: ["React", "Tailwind CSS", "Node.js"] },
-];
+  { key: "Jornada", title: "Jornada", demo: "https://plataforma-autogestion-web.vercel.app/login", image: "/img/jornada.webp", shots: ["/img/jornada-liquidacion.webp", "/img/jornada-oscuro.webp", "/img/jornada-qr.webp"], tags: [".NET 10", "React", "PostgreSQL", "EF Core", "Docker"] },
+  { key: "Distincion", title: "Distinción Hogar", site: "https://distincionhogar.alasknet.com/", image: "/img/distincion.webp", tags: ["React", "Three.js", "API REST"] },
+  { key: "MrMundo3D", title: "MrMundo3D", site: "https://mrmundo3d.com/", image: "/img/mrmundo3d.webp", tags: ["JavaScript", "API REST"] },
+  { key: "Tecnica2066", title: "Técnica 2066", site: "https://colegiotecnica2066.alasknet.com/", image: "/img/tecnica2066.webp", tags: ["React"] },
+  { key: "YumeTrack", title: "YumeTrack", github: "https://github.com/danilomercado/YumeTrack", demo: "https://yume-track.vercel.app", image: "/img/yumetrack.webp", tags: ["React", "Tailwind CSS", ".NET", "PostgreSQL", "Entity Framework", "JWT"] },
+  { key: "OdooAgent", title: "Odoo AI Agent", github: "https://github.com/danilomercado/Odoo-AI-Agent", image: "/img/odoo.webp", tags: ["Python", "LangChain", "XML-RPC", "PostgreSQL"] },
+  { key: "ArmaF5", title: "ArmaF5", github: "https://github.com/danilomercado/FUTBOL5", image: "/img/f5Port.webp", tags: ["React", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "Prisma", "JWT"] },
+  { key: "CanchaYa", title: "CanchaYa", github: "https://github.com/danilomercado/CanchaYa.git", image: "/img/canchaya.webp", tags: ["React", "Tailwind CSS", "Node.js"] },
+].map((p, id) => ({ ...p, id }));
 
 // Proyectos como mazo de cartas: se agarra la de arriba y se tira hacia un costado (con inercia);
 // si el tiro es flojo vuelve con resorte; si es fuerte vuela y se va al fondo del mazo.
@@ -17,6 +25,7 @@ const CardProyects = () => {
   const { t: tHome } = useTranslation("inicio");
   const [order, setOrder] = useState(DATA.map((d) => d.id));
   const [entering, setEntering] = useState(null);
+  const [openCase, setOpenCase] = useState(null);
   const orderRef = useRef(order);
   orderRef.current = order;
   const els = useRef({});
@@ -189,16 +198,31 @@ const CardProyects = () => {
                   <h3 className="display">{p.title}</h3>
                   <p className="tags">{p.tags.join(" · ")}</p>
                   <p className="desc">{t(`${p.key}.text-proyect`)}</p>
-                  <a href={p.github} target="_blank" rel="noopener noreferrer" className="btn" tabIndex={k === 0 ? 0 : -1}>
-                    <IconBrandGithub className="size-5" />
-                    GitHub
-                  </a>
+                  <div className="deck-links">
+                    {p.shots && (
+                      <button type="button" className="btn" tabIndex={k === 0 ? 0 : -1} onClick={() => setOpenCase(p)}>
+                        {t("case")}
+                      </button>
+                    )}
+                    {(p.site || p.demo) && (
+                      <a href={p.site || p.demo} target="_blank" rel="noopener noreferrer" className="btn" tabIndex={k === 0 ? 0 : -1}>
+                        {t(p.site ? "site" : "preview")} ↗
+                      </a>
+                    )}
+                    {p.github && (
+                      <a href={p.github} target="_blank" rel="noopener noreferrer" className="btn" tabIndex={k === 0 ? 0 : -1}>
+                        <IconBrandGithub className="size-5" />
+                        GitHub
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             );
           })}
         </div>
       </div>
+      {openCase && <CaseStudy project={openCase} onClose={() => setOpenCase(null)} />}
     </section>
   );
 };

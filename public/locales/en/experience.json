@@ -8,6 +8,7 @@
       "period": "September 2026 – Present",
       "place": "Rosario, Argentina",
       "bullets": [
+        "Client websites and their private management systems, including a multi-agency one.",
         "I develop and maintain web applications and software modules, and support internal platforms and services with React, PostgreSQL, Docker and GitHub.",
         "Odoo integrations via XML-RPC/JSON-RPC and solution deployment on VPS.",
         "Configuration, monitoring and preventive/corrective support of networks (routing, switching, LAN/WAN), servers and hardware."
@@ -28,14 +29,14 @@
       "company": "UTN Rosario",
       "kind": "University",
       "role": "University Technician in Programming",
-      "period": "2023 · Graduated",
+      "period": "2023 – 2026 · Graduated",
       "place": "Rosario Regional Faculty (UTN FRRO)",
       "bullets": [
         "Studies in algorithms, data structures, modular logic and relational database administration.",
         "Analysis of data-processing problems and their solution in programming languages, choosing the right algorithm and technique for a well-structured program.",
         "Writing and fixing programs in high-level languages, and carrying out specific tasks defined by the systems analyst.",
         "Debugging and handing the processed information over to the specialist who uses it.",
-        "English: Intermediate."
+        "English: B2."
       ]
     }
   ],

@@ -6,6 +6,7 @@ i18n
   .use(Backend)
   .use(initReactI18next)
   .init({
+    lng: "es",
     fallbackLng: "en",
     interpolation: {
       escapeValue: false,

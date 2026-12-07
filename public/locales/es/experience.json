@@ -8,6 +8,7 @@
       "period": "Septiembre 2026 – Presente",
       "place": "Rosario, Argentina",
       "bullets": [
+        "Sitios para clientes y sus sistemas de gestión privados, incluida una gestión multiagencia.",
         "Desarrollo y mantengo aplicaciones web y módulos de software, y doy soporte a plataformas y servicios internos con React, PostgreSQL, Docker y GitHub.",
         "Integraciones con Odoo vía XML-RPC/JSON-RPC y despliegue de soluciones en VPS.",
         "Configuración, monitoreo y soporte preventivo y correctivo de redes (routing, switching, LAN/WAN), servidores y hardware."
@@ -28,14 +29,14 @@
       "company": "UTN Rosario",
       "kind": "Facultad",
       "role": "Técnico Universitario en Programación",
-      "period": "2023 · Graduado",
+      "period": "2023 – 2026 · Graduado",
       "place": "Facultad Regional Rosario (UTN FRRO)",
       "bullets": [
         "Formación en algoritmos, estructuras de datos, lógica modular y administración de bases de datos relacionales.",
         "Análisis de problemas de procesamiento de datos y su resolución en lenguajes de programación, con el algoritmo y la técnica adecuados para un programa bien estructurado.",
         "Elaboración y corrección de programas en lenguajes de nivel superior y tareas específicas definidas por el analista de sistemas.",
         "Depuración y entrega de la información procesada al especialista que la utiliza.",
-        "Inglés Intermedio."
+        "Inglés B2."
       ]
     }
   ],

@@ -1,12 +1,55 @@
 {
   "title": "Projects",
   "badge": "Featured Projects",
-  "subtitle": "Real-world projects focused on frontend, user experience, and full stack integration.",
+  "subtitle": "Live sites for AlaskNet clients, plus my own projects.",
+  "Jornada": {
+    "text-proyect": "Time tracking and payroll for small businesses, from hours to payslip. Final degree project, team of 3, grade 9/10.",
+    "case": {
+      "meta": "Time tracking and payroll for small businesses · Final degree project · Team of 3 · Grade: 9/10",
+      "intro": "Multi-company web platform covering the full cycle: time tracking, approval, monthly payroll, PDF payslips and the bank file.",
+      "sections": [
+        {
+          "title": "The problem",
+          "text": "Many small businesses track hours in spreadsheets and calculate wages by hand. That causes errors, and nobody knows who changed what."
+        },
+        {
+          "title": "My contribution",
+          "items": [
+            "Payroll module: simulating, closing and voiding the month, with a breakdown per employee.",
+            "Security: JWT, two-factor authentication (TOTP), secrets encrypted with AES-256-GCM and lockout after failed attempts.",
+            "Daily hour limit, statistics, notifications and hourly rate history.",
+            "React frontend redesign, with dark mode."
+          ]
+        },
+        {
+          "title": "A technical decision",
+          "text": "Each workday stores the hourly rate in force when it was logged, so a raise never changes work already done."
+        },
+        {
+          "title": "In development",
+          "text": "Payslips with contributions and deductions, leave, the statutory year-end bonus and clock-in with a QR code that changes every 30 seconds."
+        },
+        {
+          "title": "Stack",
+          "items": [
+            "C# · .NET 10 · ASP.NET Core · EF Core · PostgreSQL · React · Vite · Tailwind · Docker",
+            "Architecture: Clean Architecture",
+            "Deployment: Render, Supabase and Vercel"
+          ]
+        }
+      ],
+      "shots": [
+        "Monthly payroll, with the detailed payslip in development. Test data.",
+        "Statistics in dark mode. Test data.",
+        "QR clock-in, in development."
+      ]
+    }
+  },
   "YumeTrack": {
     "text-proyect": "Fullstack social platform for tracking anime and manga. Allows users to manage lists, write reviews, like, comment, and follow others."
   },
   "OdooAgent": {
-    "text-proyect": "AI Agent connected to Odoo ERP. Automates lead management from unstructured text via WhatsApp/Email using LangChain, Function Calling, and XML-RPC."
+    "text-proyect": "AI Agent connected to Odoo ERP. Automates lead creation from unstructured text messages using LangChain, Function Calling, and XML-RPC."
   },
   "ArmaF5": {
     "text-proyect": "Fullstack application to automatically generate balanced 5-a-side football teams based on player skills. Includes JWT authentication, player management, team creation, and role-based access (user/admin)."
@@ -14,8 +57,20 @@
   "CanchaYa": {
     "text-proyect": "A website for booking soccer or padel courts, with user roles and a backend built with NodeJS."
   },
-  "preview": "Preview",
+  "Distincion": {
+    "text-proyect": "Custom furniture store with a 3D configurator. Its catalog comes from the client's private management system."
+  },
+  "MrMundo3D": {
+    "text-proyect": "3D printing store with WhatsApp orders. Its catalog comes from the client's private management system."
+  },
+  "Tecnica2066": {
+    "text-proyect": "Website for a technical school in Rosario: enrollment, news and a private staff area."
+  },
+  "preview": "Live demo",
+  "site": "Visit site",
   "deckHint": "Drag the top card and throw it to the side.",
   "prev": "Previous",
-  "next": "Next"
+  "next": "Next",
+  "case": "Case study",
+  "close": "Close"
 }

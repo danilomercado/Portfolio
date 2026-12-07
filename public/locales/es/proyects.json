@@ -1,7 +1,50 @@
 {
   "title": "Proyectos",
   "badge": "Proyectos Destacados",
-  "subtitle": "Proyectos reales enfocados en frontend, experiencia de usuario e integración full stack.",
+  "subtitle": "Sitios en producción para clientes de AlaskNet y proyectos propios.",
+  "Jornada": {
+    "text-proyect": "Gestión de horas y sueldos para pymes, del registro al recibo. Trabajo Integrador Final, equipo de 3, nota 9.",
+    "case": {
+      "meta": "Gestión de horas y sueldos para pymes · Trabajo Integrador Final · Equipo de 3 · Nota: 9",
+      "intro": "Plataforma web multiempresa que cubre el ciclo completo: registro de horas, aprobación, liquidación mensual, recibos en PDF y archivo para el banco.",
+      "sections": [
+        {
+          "title": "El problema",
+          "text": "Muchas pymes llevan las horas en planillas y calculan los sueldos a mano. Eso genera errores, y nadie sabe quién cambió qué."
+        },
+        {
+          "title": "Mi aporte",
+          "items": [
+            "Módulo de liquidación: simulación, cierre y anulación del mes, con detalle por empleado.",
+            "Seguridad: JWT, doble factor (TOTP), secretos cifrados con AES-256-GCM y bloqueo por intentos fallidos.",
+            "Tope diario de horas, estadísticas, avisos e historial de valores hora.",
+            "Rediseño del frontend en React, con modo oscuro."
+          ]
+        },
+        {
+          "title": "Una decisión técnica",
+          "text": "Cada jornada guarda el valor hora vigente al momento de cargarla. Así, un aumento no modifica lo que ya se trabajó."
+        },
+        {
+          "title": "En desarrollo",
+          "text": "Recibo con aportes y descuentos, licencias, aguinaldo y fichaje con un QR que cambia cada 30 segundos."
+        },
+        {
+          "title": "Stack",
+          "items": [
+            "C# · .NET 10 · ASP.NET Core · EF Core · PostgreSQL · React · Vite · Tailwind · Docker",
+            "Arquitectura: Clean Architecture",
+            "Deploy: Render, Supabase y Vercel"
+          ]
+        }
+      ],
+      "shots": [
+        "Liquidación mensual, con el recibo detallado en desarrollo. Datos de prueba.",
+        "Estadísticas en modo oscuro. Datos de prueba.",
+        "Fichaje con QR, en desarrollo."
+      ]
+    }
+  },
   "YumeTrack": {
     "text-proyect": "Aplicación fullstack tipo red social para tracking de anime y manga. Permite gestionar listas, dejar reviews, dar likes, comentar y seguir usuarios."
   },
@@ -14,8 +57,20 @@
   "CanchaYa": {
     "text-proyect": "Pagina para reservar canchas de futbol o padel. Con roles de usuario y un backend con NodeJS"
   },
-  "preview": "Ver Pagina",
+  "Distincion": {
+    "text-proyect": "Tienda de muebles a medida con configurador 3D. El catálogo sale de su gestión privada."
+  },
+  "MrMundo3D": {
+    "text-proyect": "Tienda de impresión 3D con pedidos por WhatsApp. El catálogo sale de su gestión privada."
+  },
+  "Tecnica2066": {
+    "text-proyect": "Sitio de una escuela técnica de Rosario: inscripciones, novedades y acceso privado para el personal."
+  },
+  "preview": "Ver demo",
+  "site": "Ver sitio",
   "deckHint": "Arrastrá la carta de arriba y tirala hacia un costado.",
   "prev": "Anterior",
-  "next": "Siguiente"
+  "next": "Siguiente",
+  "case": "Ver caso",
+  "close": "Cerrar"
 }
