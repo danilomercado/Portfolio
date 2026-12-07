@@ -71,5 +71,10 @@
   "prev": "Previous",
   "next": "Next",
   "case": "Case study",
-  "close": "Close"
+  "close": "Close",
+  "groups": {
+    "final": "Final project",
+    "clients": "For clients",
+    "own": "My own"
+  }
 }

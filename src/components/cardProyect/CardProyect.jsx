@@ -1,22 +1,24 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { IconBrandGithub } from "@tabler/icons-react";
+import { IconArrowLeft, IconArrowRight, IconBrandGithub } from "@tabler/icons-react";
 import { spring, stepSpring } from "../../lib/spring";
 import CaseStudy from "../caseStudy/CaseStudy";
 
 // site = web de un cliente en producción (repo privado) · demo = proyecto propio para probar · github = repo público.
 // shots = capturas del caso completo (botón "Ver caso").
+// group = en qué grupo del índice aparece (los nombres están en proyects.json → groups).
 // Cada botón aparece solo si el proyecto tiene ese dato. El orden de la lista es el orden del mazo.
 const DATA = [
-  { key: "Jornada", title: "Jornada", demo: "https://plataforma-autogestion-web.vercel.app/login", image: "/img/jornada.webp", shots: ["/img/jornada-liquidacion.webp", "/img/jornada-oscuro.webp", "/img/jornada-qr.webp"], tags: [".NET 10", "React", "PostgreSQL", "EF Core", "Docker"] },
-  { key: "Distincion", title: "Distinción Hogar", site: "https://distincionhogar.alasknet.com/", image: "/img/distincion.webp", tags: ["React", "Three.js", "API REST"] },
-  { key: "MrMundo3D", title: "MrMundo3D", site: "https://mrmundo3d.com/", image: "/img/mrmundo3d.webp", tags: ["JavaScript", "API REST"] },
-  { key: "Tecnica2066", title: "Técnica 2066", site: "https://colegiotecnica2066.alasknet.com/", image: "/img/tecnica2066.webp", tags: ["React"] },
-  { key: "YumeTrack", title: "YumeTrack", github: "https://github.com/danilomercado/YumeTrack", demo: "https://yume-track.vercel.app", image: "/img/yumetrack.webp", tags: ["React", "Tailwind CSS", ".NET", "PostgreSQL", "Entity Framework", "JWT"] },
-  { key: "OdooAgent", title: "Odoo AI Agent", github: "https://github.com/danilomercado/Odoo-AI-Agent", image: "/img/odoo.webp", tags: ["Python", "LangChain", "XML-RPC", "PostgreSQL"] },
-  { key: "ArmaF5", title: "ArmaF5", github: "https://github.com/danilomercado/FUTBOL5", image: "/img/f5Port.webp", tags: ["React", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "Prisma", "JWT"] },
-  { key: "CanchaYa", title: "CanchaYa", github: "https://github.com/danilomercado/CanchaYa.git", image: "/img/canchaya.webp", tags: ["React", "Tailwind CSS", "Node.js"] },
+  { key: "Jornada", group: "final", title: "Jornada", demo: "https://plataforma-autogestion-web.vercel.app/login", image: "/img/jornada.webp", shots: ["/img/jornada-liquidacion.webp", "/img/jornada-oscuro.webp", "/img/jornada-qr.webp"], tags: [".NET 10", "React", "PostgreSQL", "EF Core", "Docker"] },
+  { key: "Distincion", group: "clients", title: "Distinción Hogar", site: "https://distincionhogar.alasknet.com/", image: "/img/distincion.webp", tags: ["React", "Three.js", "API REST"] },
+  { key: "MrMundo3D", group: "clients", title: "MrMundo3D", site: "https://mrmundo3d.com/", image: "/img/mrmundo3d.webp", tags: ["JavaScript", "API REST"] },
+  { key: "Tecnica2066", group: "clients", title: "Técnica 2066", site: "https://colegiotecnica2066.alasknet.com/", image: "/img/tecnica2066.webp", tags: ["React"] },
+  { key: "YumeTrack", group: "own", title: "YumeTrack", github: "https://github.com/danilomercado/YumeTrack", demo: "https://yume-track.vercel.app", image: "/img/yumetrack.webp", tags: ["React", "Tailwind CSS", ".NET", "PostgreSQL", "Entity Framework", "JWT"] },
+  { key: "OdooAgent", group: "own", title: "Odoo AI Agent", github: "https://github.com/danilomercado/Odoo-AI-Agent", image: "/img/odoo.webp", tags: ["Python", "LangChain", "XML-RPC", "PostgreSQL"] },
+  { key: "ArmaF5", group: "own", title: "ArmaF5", github: "https://github.com/danilomercado/FUTBOL5", image: "/img/f5Port.webp", tags: ["React", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "Prisma", "JWT"] },
+  { key: "CanchaYa", group: "own", title: "CanchaYa", github: "https://github.com/danilomercado/CanchaYa.git", image: "/img/canchaya.webp", tags: ["React", "Tailwind CSS", "Node.js"] },
 ].map((p, id) => ({ ...p, id }));
+const GROUPS = [...new Set(DATA.map((p) => p.group))];
 
 // Proyectos como mazo de cartas: se agarra la de arriba y se tira hacia un costado (con inercia);
 // si el tiro es flojo vuelve con resorte; si es fuerte vuela y se va al fondo del mazo.
@@ -26,6 +28,7 @@ const CardProyects = () => {
   const [order, setOrder] = useState(DATA.map((d) => d.id));
   const [entering, setEntering] = useState(null);
   const [openCase, setOpenCase] = useState(null);
+  const group = DATA[order[0]].group;
   const orderRef = useRef(order);
   orderRef.current = order;
   const els = useRef({});
@@ -145,34 +148,49 @@ const CardProyects = () => {
             {t("subtitle")}
           </p>
 
-          <div className="deck-controls" data-reveal style={{ "--d": 2 }}>
-            <button type="button" className="btn btn-soft" onClick={prev}>
-              ← {t("prev")}
+          <div className="deck-tabs">
+            {GROUPS.map((g) => {
+              const items = DATA.filter((p) => p.group === g);
+              return (
+                <button key={g} type="button" aria-pressed={g === group} onClick={() => g !== group && bring(items[0].id)}>
+                  {t(`groups.${g}`)} <span>{items.length}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Todos los grupos ocupan la misma celda y solo se ve el activo: el alto es el del grupo más largo y nada salta */}
+          <div className="deck-names">
+            {GROUPS.map((g) => (
+              <ul key={g} className={g === group ? "is-open" : ""} aria-label={t(`groups.${g}`)}>
+                {DATA.filter((p) => p.group === g).map((p) => (
+                  <li key={p.id}>
+                    <button
+                      type="button"
+                      className={order[0] === p.id ? "is-on" : ""}
+                      aria-current={order[0] === p.id ? "true" : undefined}
+                      onClick={() => bring(p.id)}
+                    >
+                      {p.title}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+
+          <div className="deck-controls">
+            <button type="button" className="deck-arrow" onClick={prev} aria-label={t("prev")}>
+              <IconArrowLeft aria-hidden="true" />
             </button>
-            <button type="button" className="btn" onClick={next}>
-              {t("next")} →
+            <button type="button" className="deck-arrow" onClick={next} aria-label={t("next")}>
+              <IconArrowRight aria-hidden="true" />
             </button>
             <span className="deck-count" aria-live="polite">
               {order[0] + 1} / {DATA.length}
             </span>
+            <p className="hint">{t("deckHint")}</p>
           </div>
-
-          <ol className="deck-list">
-            {DATA.map((p) => (
-              <li key={p.id}>
-                <button
-                  type="button"
-                  className={order[0] === p.id ? "is-on" : ""}
-                  aria-current={order[0] === p.id ? "true" : undefined}
-                  onClick={() => bring(p.id)}
-                >
-                  <span>{p.title}</span>
-                  <small>{p.tags.slice(0, 3).join(" · ")}</small>
-                </button>
-              </li>
-            ))}
-          </ol>
-          <p className="hint">{t("deckHint")}</p>
         </div>
 
         <div className="deck">
@@ -183,7 +201,7 @@ const CardProyects = () => {
                 key={p.id}
                 ref={(n) => (els.current[p.id] = n)}
                 className={`deck-card ${p.id % 2 ? "deck-ink" : "deck-paper"} ${entering === p.id ? "entering" : ""}`}
-                style={{ "--k": k, "--kc": Math.min(k, 2), "--ks": Math.min(k, 3), "--sg": k % 2 ? 1 : -1, zIndex: 10 - k, pointerEvents: k === 0 ? "auto" : "none" }}
+                style={{ "--k": k, "--kc": Math.min(k, 2), "--ks": Math.min(k, 3), "--sg": k % 2 ? 1 : -1, zIndex: DATA.length - k, pointerEvents: k === 0 ? "auto" : "none" }}
                 data-cursor={k === 0 ? tHome("drag") : undefined}
                 onPointerDown={(e) => down(e, p.id)}
                 onPointerMove={(e) => move(e, p.id)}

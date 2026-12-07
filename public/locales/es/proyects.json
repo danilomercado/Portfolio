@@ -71,5 +71,10 @@
   "prev": "Anterior",
   "next": "Siguiente",
   "case": "Ver caso",
-  "close": "Cerrar"
+  "close": "Cerrar",
+  "groups": {
+    "final": "Trabajo final",
+    "clients": "Para clientes",
+    "own": "Propios"
+  }
 }
