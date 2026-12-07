@@ -13,21 +13,20 @@
           "text": "Muchas pymes llevan las horas en planillas y calculan los sueldos a mano. Eso genera errores, y nadie sabe quién cambió qué."
         },
         {
-          "title": "Mi aporte",
+          "title": "Qué hace",
           "items": [
-            "Módulo de liquidación: simulación, cierre y anulación del mes, con detalle por empleado.",
-            "Seguridad: JWT, doble factor (TOTP), secretos cifrados con AES-256-GCM y bloqueo por intentos fallidos.",
+            "Fichaje con un QR que cambia cada 30 segundos, o carga manual que aprueba un administrador.",
+            "Liquidación mensual: simulación, cierre y anulación del mes, con detalle por empleado.",
+            "Recibos en PDF con aportes y descuentos, y archivo de pagos para el banco.",
+            "Licencias, vacaciones y aguinaldo.",
             "Tope diario de horas, estadísticas, avisos e historial de valores hora.",
-            "Rediseño del frontend en React, con modo oscuro."
+            "Seguridad: JWT, doble factor (TOTP), secretos cifrados con AES-256-GCM y bloqueo por intentos fallidos.",
+            "Frontend en React, con modo oscuro."
           ]
         },
         {
           "title": "Una decisión técnica",
           "text": "Cada jornada guarda el valor hora vigente al momento de cargarla. Así, un aumento no modifica lo que ya se trabajó."
-        },
-        {
-          "title": "En desarrollo",
-          "text": "Recibo con aportes y descuentos, licencias, aguinaldo y fichaje con un QR que cambia cada 30 segundos."
         },
         {
           "title": "Stack",
@@ -39,9 +38,9 @@
         }
       ],
       "shots": [
-        "Liquidación mensual, con el recibo detallado en desarrollo. Datos de prueba.",
+        "Liquidación mensual con el recibo detallado. Datos de prueba.",
         "Estadísticas en modo oscuro. Datos de prueba.",
-        "Fichaje con QR, en desarrollo."
+        "Fichaje con QR."
       ]
     }
   },

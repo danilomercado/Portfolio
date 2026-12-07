@@ -13,21 +13,20 @@
           "text": "Many small businesses track hours in spreadsheets and calculate wages by hand. That causes errors, and nobody knows who changed what."
         },
         {
-          "title": "My contribution",
+          "title": "What it does",
           "items": [
-            "Payroll module: simulating, closing and voiding the month, with a breakdown per employee.",
-            "Security: JWT, two-factor authentication (TOTP), secrets encrypted with AES-256-GCM and lockout after failed attempts.",
+            "Clock-in with a QR code that changes every 30 seconds, or manual entry approved by an administrator.",
+            "Monthly payroll: simulating, closing and voiding the month, with a breakdown per employee.",
+            "PDF payslips with contributions and deductions, plus a payment file for the bank.",
+            "Leave, vacation and the statutory year-end bonus.",
             "Daily hour limit, statistics, notifications and hourly rate history.",
-            "React frontend redesign, with dark mode."
+            "Security: JWT, two-factor authentication (TOTP), secrets encrypted with AES-256-GCM and lockout after failed attempts.",
+            "React frontend, with dark mode."
           ]
         },
         {
           "title": "A technical decision",
           "text": "Each workday stores the hourly rate in force when it was logged, so a raise never changes work already done."
-        },
-        {
-          "title": "In development",
-          "text": "Payslips with contributions and deductions, leave, the statutory year-end bonus and clock-in with a QR code that changes every 30 seconds."
         },
         {
           "title": "Stack",
@@ -39,9 +38,9 @@
         }
       ],
       "shots": [
-        "Monthly payroll, with the detailed payslip in development. Test data.",
+        "Monthly payroll with the detailed payslip. Test data.",
         "Statistics in dark mode. Test data.",
-        "QR clock-in, in development."
+        "QR clock-in."
       ]
     }
   },
