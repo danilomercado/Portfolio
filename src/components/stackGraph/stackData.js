@@ -16,6 +16,7 @@ export const GROUPS = [
     key: "frontend",
     items: [
       ["React", "react"],
+      ["Angular", "angular"],
       ["Tailwind CSS", "tailwind"],
       ["JS & TypeScript", "javascript"],
       ["HTML & CSS", "htmlcss"],
@@ -52,6 +53,7 @@ export const EDGES = [
   ["python", "odoo"], ["python", "ollama"], ["python", "postgres"],
   ["odoo", "postgres"],
   ["react", "tailwind"], ["react", "javascript"], ["react", "htmlcss"], ["tailwind", "htmlcss"],
+  ["angular", "javascript"], ["angular", "htmlcss"],
   ["git", "docker"], ["git", "agile"],
   ["docker", "network"], ["docker", "dotnet"], ["docker", "postgres"],
   ["cleanarch", "ef"],

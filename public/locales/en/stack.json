@@ -16,6 +16,7 @@
     "ef": "ORM for .NET with Code-First approach, automated migrations, and optimized queries.",
     "jwt": "Secure role-based access control (RBAC), encrypted tokens, and route protection.",
     "react": "Interactive Single Page Applications, Custom Hooks, component architecture, and state.",
+    "angular": "Single Page Applications with components, services, routing and forms in TypeScript.",
     "tailwind": "Mobile-first responsive design, fluid micro-animations, and modern design systems.",
     "javascript": "Modern JavaScript and TypeScript: promises, async/await, DOM manipulation and typed, modular code.",
     "htmlcss": "Accessible semantic structures, Grid, Flexbox, CSS variables, and accelerated animations.",
