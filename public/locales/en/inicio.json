@@ -10,7 +10,7 @@
   "typing4": "REST APIs & Databases",
   "typing5": "Clean Architecture",
   "stackTitle": "Main stack",
-  "stackValue": "C# / ASP.NET Core · Node.js · PostgreSQL · SQL Server · React · TypeScript",
+  "stackValue": "C# / ASP.NET Core · Node.js · PostgreSQL · SQL Server · React · Angular · TypeScript",
   "stackDescription": "Full stack development with a strong focus on robust REST APIs, clean architecture, JWT authentication, and relational database modeling.",
   "focusTitle": "Specialization",
   "focusValue": "Developing modern web applications, scalable architectures, and system integrations.",
