@@ -44,6 +44,47 @@
       ]
     }
   },
+  "TicketDesk": {
+    "text-proyect": "Issue tracker for systems under maintenance: clients report, technicians resolve and admins supervise.",
+    "case": {
+      "meta": "Issue tracker for systems under maintenance",
+      "intro": "Support tool with three roles. The main screen is an inbox: views on the left, the queue in the middle and the open ticket alongside, so you can reply without leaving the list.",
+      "sections": [
+        {
+          "title": "The problem",
+          "text": "When requests pile up, it is hard to see which one to handle first. TicketDesk sorts the queue by how long the client has been waiting for a reply, against the deadline for each priority: from 1 hour for critical to 3 days for low."
+        },
+        {
+          "title": "What it does",
+          "items": [
+            "Clients report issues, track their status, comment, and close or reopen resolved ones.",
+            "Technicians take tickets, change their status, assign them and reply, with internal notes the client cannot see.",
+            "Admins manage users and see a dashboard with overdue tickets, tickets by status and system, and workload per technician.",
+            "Search and filters by system, status and priority kept in the URL, with server-side pagination.",
+            "Keyboard shortcuts in the inbox and a dedicated mobile layout.",
+            "Security: in-memory JWT, rotating refresh token in an HttpOnly cookie, permissions checked in the API and rate-limited login."
+          ]
+        },
+        {
+          "title": "A technical decision",
+          "text": "If two people edit the same ticket, the second one gets a conflict warning instead of overwriting the first one's changes. This relies on a row version (RowVersion) in SQL Server."
+        },
+        {
+          "title": "Stack",
+          "items": [
+            "Angular 22 · TypeScript · RxJS · SCSS · C# · .NET 10 · ASP.NET Core · EF Core · SQL Server · Docker",
+            "Tests: Vitest on the frontend; xUnit and Testcontainers against a real SQL Server for the API",
+            "CI: GitHub Actions"
+          ]
+        }
+      ],
+      "shots": [
+        "Technician's inbox with a ticket open alongside. Test data.",
+        "Ticket detail, with an internal note and the status history. Test data.",
+        "Admin dashboard. Test data."
+      ]
+    }
+  },
   "YumeTrack": {
     "text-proyect": "Fullstack social platform for tracking anime and manga. Allows users to manage lists, write reviews, like, comment, and follow others."
   },

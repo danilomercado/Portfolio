@@ -13,6 +13,7 @@ const DATA = [
   { key: "Distincion", group: "clients", title: "Distinción Hogar", site: "https://distincionhogar.alasknet.com/", image: "/img/distincion.webp", tags: ["React", "Three.js", "API REST"] },
   { key: "MrMundo3D", group: "clients", title: "MrMundo3D", site: "https://mrmundo3d.com/", image: "/img/mrmundo3d.webp", tags: ["JavaScript", "API REST"] },
   { key: "Tecnica2066", group: "clients", title: "Técnica 2066", site: "https://colegiotecnica2066.alasknet.com/", image: "/img/tecnica2066.webp", tags: ["React"] },
+  { key: "TicketDesk", group: "own", title: "TicketDesk", github: "https://github.com/danilomercado/ticketdesk", image: "/img/ticketdesk.webp", shots: ["/img/ticketdesk-bandeja.webp", "/img/ticketdesk-detalle.webp", "/img/ticketdesk-tablero.webp"], tags: ["Angular", ".NET 10", "SQL Server", "EF Core", "JWT"] },
   { key: "YumeTrack", group: "own", title: "YumeTrack", github: "https://github.com/danilomercado/YumeTrack", demo: "https://yume-track.vercel.app", image: "/img/yumetrack.webp", tags: ["React", "Tailwind CSS", ".NET", "PostgreSQL", "Entity Framework", "JWT"] },
   { key: "OdooAgent", group: "own", title: "Odoo AI Agent", github: "https://github.com/danilomercado/Odoo-AI-Agent", image: "/img/odoo.webp", tags: ["Python", "LangChain", "XML-RPC", "PostgreSQL"] },
   { key: "ArmaF5", group: "own", title: "ArmaF5", github: "https://github.com/danilomercado/FUTBOL5", image: "/img/f5Port.webp", tags: ["React", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "Prisma", "JWT"] },

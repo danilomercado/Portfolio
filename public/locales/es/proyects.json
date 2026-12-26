@@ -44,6 +44,47 @@
       ]
     }
   },
+  "TicketDesk": {
+    "text-proyect": "Gestor de incidencias para sistemas en mantenimiento: el cliente carga, el técnico resuelve y el admin supervisa.",
+    "case": {
+      "meta": "Gestor de incidencias para sistemas en mantenimiento",
+      "intro": "Herramienta de soporte con tres roles. La pantalla principal es una bandeja: las vistas a la izquierda, la cola en el medio y el ticket abierto al costado, para responder sin salir de la lista.",
+      "sections": [
+        {
+          "title": "El problema",
+          "text": "Cuando los reclamos se acumulan, cuesta ver cuál atender primero. TicketDesk ordena la cola por el tiempo que el cliente lleva esperando respuesta, contra el plazo de cada prioridad: de 1 hora para una crítica a 3 días para una baja."
+        },
+        {
+          "title": "Qué hace",
+          "items": [
+            "El cliente carga incidencias, sigue su estado, comenta y cierra o reabre las resueltas.",
+            "El técnico toma tickets, cambia el estado, asigna y responde, con notas internas que el cliente no ve.",
+            "El admin gestiona usuarios y ve un tablero con vencidos, tickets por estado y sistema, y carga por técnico.",
+            "Búsqueda y filtros por sistema, estado y prioridad guardados en la URL, con paginación en el servidor.",
+            "Atajos de teclado en la bandeja y diseño propio para celular.",
+            "Seguridad: JWT en memoria, refresh token rotativo en cookie HttpOnly, permisos verificados en la API y límite de intentos de login."
+          ]
+        },
+        {
+          "title": "Una decisión técnica",
+          "text": "Si dos personas editan el mismo ticket, la segunda recibe un aviso de conflicto en lugar de pisar los cambios de la primera. Se controla con una versión de fila (RowVersion) en SQL Server."
+        },
+        {
+          "title": "Stack",
+          "items": [
+            "Angular 22 · TypeScript · RxJS · SCSS · C# · .NET 10 · ASP.NET Core · EF Core · SQL Server · Docker",
+            "Tests: Vitest en el front; xUnit y Testcontainers contra un SQL Server real en la API",
+            "CI: GitHub Actions"
+          ]
+        }
+      ],
+      "shots": [
+        "Bandeja del técnico con un ticket abierto al costado. Datos de prueba.",
+        "Detalle del ticket, con una nota interna y el recorrido del estado. Datos de prueba.",
+        "Tablero del admin. Datos de prueba."
+      ]
+    }
+  },
   "YumeTrack": {
     "text-proyect": "Aplicación fullstack tipo red social para tracking de anime y manga. Permite gestionar listas, dejar reviews, dar likes, comentar y seguir usuarios."
   },
