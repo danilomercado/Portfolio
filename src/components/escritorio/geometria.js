@@ -3,7 +3,7 @@
 // Si se vuelve a renderizar, hay que actualizar estos números.
 //
 // Hay dos renders del mismo cuarto. En pantallas anchas los objetos van uno al lado del otro.
-// En las altas (celular y tablet parados) están acomodados en profundidad, para que se vean grandes.
+// En las altas (celular y tablet parados) la mesa es más angosta y honda, y todo entra más grande.
 
 export const ESCENAS = {
   ancha: {
@@ -48,38 +48,38 @@ export const ESCENAS = {
     },
   },
   alta: {
-    proporcion: 1.5,
+    proporcion: 1.75,
     objetos: {
-      mate: [13.706, 77.835, 9.923, 11.905],
-      monitor: [17.076, 62.606, 37.877, 14.956],
-      vertical: [20.67, 48.682, 19.809, 21.961],
-      lampara: [43.107, 51.703, 13.786, 5.515],
-      cuadro: [62.466, 41.549, 14.187, 11.545],
-      teclado: [25.491, 84.873, 21.94, 4.166],
-      mouse: [49.753, 84.641, 9.61, 5.641],
-      microfono: [70.576, 78.808, 9.991, 16.251],
-      pc: [56.371, 63.741, 27.305, 18.405],
-      gon: [31.81, 42.884, 8.145, 7.602],
-      killua: [59.246, 57.109, 8.351, 7.954],
+      mate: [16.719, 76.364, 9.72, 10.473],
+      monitor: [30.735, 64.494, 29.98, 10.189],
+      vertical: [13.213, 60.303, 16.899, 16.104],
+      lampara: [51.357, 57.821, 9.046, 4.308],
+      cuadro: [65.284, 48.256, 14.234, 9.92],
+      teclado: [33.001, 83.798, 21.232, 3.455],
+      mouse: [56.997, 83.417, 9.69, 4.874],
+      microfono: [78.579, 78.468, 9.537, 13.46],
+      pc: [66.997, 67.349, 22.012, 12.738],
+      gon: [22.151, 55.529, 7.736, 6.188],
+      killua: [69.44, 62.095, 7.667, 6.258],
       // recortes con más resolución, para los acercamientos
-      cuadroDeCerca: [60, 39.5, 19, 16],
-      pcDeCerca: [54.5, 56.5, 31, 28.5],
-      cvEnIngles: [19, 42, 23, 22],
+      cuadroDeCerca: [62.5, 46.5, 20, 13.5],
+      pcDeCerca: [64, 61, 26, 20.5],
+      cvEnIngles: [12.5, 54, 18.5, 20.5],
     },
     zonas: {
-      pantalla: [17.797, 62.992, 36.403, 13.651],
-      monitor: [17.076, 62.606, 37.877, 14.956],
-      pc: [56.371, 63.741, 27.305, 18.405],
-      cuadro: [62.466, 41.549, 14.187, 11.545],
-      microfono: [71.176, 79.808, 8.791, 13.851],
-      gon: [31.81, 42.884, 8.145, 7.602],
-      calcos: [57.296, 64.435, 25.571, 17.163],
-      mesa: [14, 41.5, 71, 58.5], // lo que siempre tiene que entrar en la pantalla
+      pantalla: [31.313, 64.753, 28.813, 9.261],
+      monitor: [30.735, 64.494, 29.98, 10.189],
+      pc: [66.997, 67.349, 22.012, 12.738],
+      cuadro: [65.284, 48.256, 14.234, 9.92],
+      microfono: [79.179, 79.068, 8.337, 11.26],
+      gon: [22.151, 55.529, 7.736, 6.188],
+      calcos: [67.811, 67.862, 20.551, 11.835],
+      mesa: [11.6, 48, 78.8, 46], // lo que siempre tiene que entrar en la pantalla
     },
     puntos: {
       cuadro: [50, 97],
       lampara: [48, 22],
-      vertical: [30, 30],
+      vertical: [50, 82],
       monitor: [50, 97],
       pc: [90, 3],
       microfono: [50, 27],

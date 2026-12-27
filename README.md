@@ -33,7 +33,7 @@ Los textos están en `public/locales/es/escritorio.json` y `public/locales/en/es
 
 ## Compu y celular
 
-Hay dos renders del mismo cuarto. En pantallas anchas los objetos van uno al lado del otro. En celular y tablet parados están acomodados en profundidad, para que se vean grandes. `ESCENAS`, en `geometria.js`, tiene las medidas de las dos.
+Hay dos renders del mismo cuarto. En pantallas anchas los objetos van uno al lado del otro. En celular y tablet parados la mesa es más angosta y honda, y todo entra más grande. `ESCENAS`, en `geometria.js`, tiene las medidas de las dos.
 
 ## Si cambia el render
 

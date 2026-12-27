@@ -71,28 +71,54 @@ export function useCamara(vista, escena, refs) {
 }
 
 // Celular y tablet: los objetos ocupan todo el ancho, apoyados sobre la barra de abajo,
-// y el nombre llena la pared que queda libre arriba.
+// y el nombre llena la pared que queda libre.
 function mesaAlta(W, H, em, { barra, tituloAlto }) {
   const { proporcion, zonas } = ESCENAS.alta;
   const [izq, arriba, ancho, alto] = zonas.mesa.map((n) => n / 100);
+  const gon = zonas.gon[1] / 100;
   const nav = 4.6 * em;
   const piso = H - barra.current.offsetHeight;
-  const lugarMinimo = Math.max(6.4 * em, 0.2 * W); // para el nombre en un renglón y la bajada
-  const w = Math.ceil(Math.max(W, piso / proporcion, Math.min(W / ancho, (piso - nav - lugarMinimo) / (alto * proporcion))));
+  const lugarMinimo = Math.max(9.5 * em, 0.28 * W); // para el nombre y la bajada, arriba de Gon
+  const w = Math.ceil(
+    Math.max(
+      W,
+      piso / proporcion,
+      Math.min(
+        W / ancho,
+        (piso - nav) / (alto * proporcion),
+        (piso - nav - lugarMinimo) / ((arriba + alto - gon) * proporcion),
+      ),
+    ),
+  );
   const h = w * proporcion;
   const x = Math.round(entre(W - w, W / 2 - (izq + ancho / 2) * w, 0));
-  const y = piso - h;
+  const recorte = Math.min((1 - arriba - alto) * h, h - piso); // madera que se puede tapar con la barra
 
   const caja = tituloAlto.current;
   const [nombre, bajada] = caja.children;
-  const libre = y + arriba * h - nav - 0.8 * em;
-  // "Mercado" solo, en su renglón, entra casi al doble de tamaño que el nombre entero
-  const enDos = Math.min(0.235 * W, (libre - bajada.offsetHeight) / 1.76);
-  const enUno = Math.min(0.134 * W, (libre - bajada.offsetHeight) / 0.92);
-  const dos = enDos > enUno;
-  caja.classList.toggle("en-dos", dos);
-  nombre.style.fontSize = `${dos ? enDos : enUno}px`;
-  caja.style.top = `${nav + Math.max(0, (libre - caja.offsetHeight) / 2)}px`;
+  const aire = 0.8 * em;
+  // el nombre va arriba del cuadro; "Mercado" solo, en su renglón, entra casi al doble que el nombre entero
+  const sobreElCuadro = piso - h + recorte + arriba * h - nav - aire;
+  caja.style.right = "";
+  const enDos = Math.min(0.235 * W, (sobreElCuadro - bajada.offsetHeight) / 1.76);
+  const enUno = Math.min(0.134 * W, (sobreElCuadro - bajada.offsetHeight) / 0.92);
+  // en pantallas cortas ahí no entra grande: pasa a la izquierda del cuadro, arriba de Gon
+  const margen = 1.1 * em;
+  const derecha = W - (x + (zonas.cuadro[0] / 100) * w - margen);
+  caja.style.right = `${derecha}px`;
+  const sobreGon = piso - h + recorte + gon * h - nav - aire;
+  const alLado = Math.min((W - derecha - margen) / 3.75, (sobreGon - bajada.offsetHeight) / 1.76);
+
+  const cuerpo = Math.max(enDos, enUno, alLado);
+  const corrido = cuerpo === alLado;
+  if (!corrido) caja.style.right = "";
+  caja.classList.toggle("en-dos", corrido || cuerpo === enDos);
+  nombre.style.fontSize = `${cuerpo}px`;
+  const libre = corrido ? sobreGon : sobreElCuadro;
+  const sobra = Math.max(0, libre - caja.offsetHeight);
+  // si sobra pared, se muestra más mesa; lo que quede se reparte arriba y abajo del nombre
+  const y = piso - h + recorte - Math.min(recorte, sobra * 0.6);
+  caja.style.top = `${nav + (sobra - (piso - h + recorte - y)) / 2}px`;
   return { w, h, x, y };
 }
 
