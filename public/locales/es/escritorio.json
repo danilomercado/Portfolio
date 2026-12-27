@@ -1,5 +1,5 @@
 {
-  "bajada": "Desarrollador full stack y técnico en redes, en Rosario",
+  "bajada": "Desarrollador full stack en Rosario, Argentina",
   "principal": "Principal",
   "volver": "Volver a la mesa",
   "cerrar": "Cerrar",
@@ -96,17 +96,17 @@
     },
     "infraestructura": {
       "titulo": "Infraestructura",
-      "nota": "También VPS, routing, switching y redes LAN y WAN, que son parte de mi trabajo en AlaskNet."
+      "nota": "También Vercel, Supabase y despliegues en VPS."
     }
   },
   "sobremi": {
     "titulo": "Primero entiendo el problema y después escribo código",
-    "texto": "Hago aplicaciones completas, y también instalo y mantengo las redes y los servidores donde corren. Busco la solución más simple que otra persona pueda mantener. Uso IA para ir más rápido, y reviso y corrijo lo que genera.",
+    "texto": "Hago aplicaciones completas: la interfaz, la API, la base de datos y la puesta en producción. Busco la solución más simple que otra persona pueda mantener. Uso IA para ir más rápido, y reviso y corrijo lo que genera.",
     "experiencia": [
       {
         "lugar": "AlaskNet, desde septiembre de 2026",
-        "puesto": "Desarrollador full stack y técnico en redes.",
-        "texto": "Sitios para clientes y los sistemas que tienen detrás, módulos internos con React, .NET, PostgreSQL y Docker, integraciones con Odoo, y redes, servidores y soporte."
+        "puesto": "Desarrollador full stack.",
+        "texto": "Sitios para clientes y los sistemas que tienen detrás, módulos internos con React, .NET, PostgreSQL y Docker, e integraciones con Odoo. También doy una mano con redes y soporte."
       },
       {
         "lugar": "FIWO Agency, febrero a julio de 2026",
@@ -131,18 +131,18 @@
   "cv": {
     "titulo": "Currículum",
     "bajar": "Bajar en PDF",
-    "puesto": "Desarrollador full stack, técnico en infraestructura y redes",
+    "puesto": "Desarrollador full stack",
     "perfilTitulo": "Perfil",
-    "perfil": "Desarrollador full stack con experiencia en interfaces con React y TypeScript, APIs en C#/.NET y Python, bases relacionales e infraestructura de redes. Refactorizo aplicaciones que ya existen y las llevo a producción. Uso IA para ir más rápido, y reviso y depuro el código que genera.",
+    "perfil": "Desarrollador full stack con experiencia en interfaces con React y TypeScript, APIs en C#/.NET y Python, y bases de datos relacionales. Refactorizo aplicaciones que ya existen y las llevo a producción. Uso IA para ir más rápido, y reviso y depuro el código que genera.",
     "experienciaTitulo": "Experiencia",
     "experiencia": [
       {
-        "puesto": "AlaskNet, desarrollador de software y técnico en redes",
+        "puesto": "AlaskNet, desarrollador de software",
         "fecha": "Septiembre de 2026 a hoy, Rosario",
         "puntos": [
           "Refactorización de proyectos con Clean Architecture y despliegue a producción.",
           "Aplicaciones web y módulos internos con React, .NET 10, PostgreSQL y Docker.",
-          "Despliegue, monitoreo y soporte de redes, servidores y hardware."
+          "Integraciones con Odoo, y apoyo en redes y soporte."
         ]
       },
       {
@@ -167,7 +167,6 @@
       "C#, ASP.NET Core, Python, APIs REST, EF Core, JWT",
       "PostgreSQL, SQL Server",
       "Azure, Vercel, Supabase, Docker, Git",
-      "Routing, switching, LAN y WAN, servidores",
       "Integración de LLM y modelos locales con Ollama"
     ],
     "educacionTitulo": "Educación",

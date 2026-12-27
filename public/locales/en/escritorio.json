@@ -1,5 +1,5 @@
 {
-  "bajada": "Full stack developer and network technician in Rosario, Argentina",
+  "bajada": "Full stack developer in Rosario, Argentina",
   "principal": "Main",
   "volver": "Back to the desk",
   "cerrar": "Close",
@@ -96,17 +96,17 @@
     },
     "infraestructura": {
       "titulo": "Infrastructure",
-      "nota": "Also VPS, routing, switching and LAN and WAN networks, which are part of my job at AlaskNet."
+      "nota": "Also Vercel, Supabase and VPS deployments."
     }
   },
   "sobremi": {
     "titulo": "First I understand the problem, then I write code",
-    "texto": "I build complete applications, and I also install and maintain the networks and servers they run on. I look for the simplest solution someone else can maintain. I use AI to move faster, and I review and fix what it generates.",
+    "texto": "I build complete applications: the interface, the API, the database and the release to production. I look for the simplest solution someone else can maintain. I use AI to move faster, and I review and fix what it generates.",
     "experiencia": [
       {
         "lugar": "AlaskNet, since September 2026",
-        "puesto": "Full stack developer and network technician.",
-        "texto": "Client websites and the systems behind them, internal modules with React, .NET, PostgreSQL and Docker, Odoo integrations, and networks, servers and support."
+        "puesto": "Full stack developer.",
+        "texto": "Client websites and the systems behind them, internal modules with React, .NET, PostgreSQL and Docker, and Odoo integrations. I also lend a hand with networks and support."
       },
       {
         "lugar": "FIWO Agency, February to July 2026",
@@ -131,18 +131,18 @@
   "cv": {
     "titulo": "Résumé",
     "bajar": "Download PDF (Spanish)",
-    "puesto": "Full stack developer, infrastructure and network technician",
+    "puesto": "Full stack developer",
     "perfilTitulo": "Profile",
-    "perfil": "Full stack developer with experience in React and TypeScript interfaces, C#/.NET and Python APIs, relational databases and network infrastructure. I refactor existing applications and take them to production. I use AI to move faster, and I review and debug the code it generates.",
+    "perfil": "Full stack developer with experience in React and TypeScript interfaces, C#/.NET and Python APIs, and relational databases. I refactor existing applications and take them to production. I use AI to move faster, and I review and debug the code it generates.",
     "experienciaTitulo": "Experience",
     "experiencia": [
       {
-        "puesto": "AlaskNet, software developer and network technician",
+        "puesto": "AlaskNet, software developer",
         "fecha": "September 2026 to present, Rosario",
         "puntos": [
           "Refactoring projects with Clean Architecture and deploying them to production.",
           "Web applications and internal modules with React, .NET 10, PostgreSQL and Docker.",
-          "Deployment, monitoring and support of networks, servers and hardware."
+          "Odoo integrations, and a hand with networks and support."
         ]
       },
       {
@@ -167,7 +167,6 @@
       "C#, ASP.NET Core, Python, REST APIs, EF Core, JWT",
       "PostgreSQL, SQL Server",
       "Azure, Vercel, Supabase, Docker, Git",
-      "Routing, switching, LAN and WAN, servers",
       "LLM integration and local models with Ollama"
     ],
     "educacionTitulo": "Education",
