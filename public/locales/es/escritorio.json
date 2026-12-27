@@ -1,0 +1,184 @@
+{
+  "bajada": "Desarrollador full stack y técnico en redes, en Rosario",
+  "principal": "Principal",
+  "volver": "Volver a la mesa",
+  "cerrar": "Cerrar",
+  "verCv": "Ver mi CV",
+  "verDeDia": "Ver de día",
+  "verDeNoche": "Ver de noche",
+  "prenderVelador": "Prender el velador",
+  "apagarVelador": "Apagar el velador",
+  "cambiarIdioma": "Switch to English",
+  "imagenCv": "cv-es",
+  "escribime": "Escribime",
+  "otroProyecto": "Otro proyecto",
+  "munecos": "YumeTrack, mi red de anime",
+  "altMesa": "El escritorio de Danilo: dos monitores, uno vertical, velador rojo, teclado, mouse, mate, micrófono y la computadora llena de stickers de las tecnologías que usa. Hay dos muñequitos de anime sentados arriba y un cuadro con su foto en la pared",
+  "secciones": {
+    "proyectos": "Proyectos",
+    "stack": "Stack",
+    "sobremi": "Sobre mí",
+    "contacto": "Contacto"
+  },
+  "indice": {
+    "proyectos": "TicketDesk, Orquesta y YumeTrack",
+    "stack": "React, .NET, SQL, Docker y más",
+    "sobremi": "Quién soy y dónde trabajé",
+    "contacto": "Mail, LinkedIn y GitHub"
+  },
+  "siguiente": "Ver el siguiente",
+  "tambienHice": "También hice",
+  "links": {
+    "codigo": "Leer el código",
+    "demo": "Probar la demo",
+    "desarrollo": "Seguir el desarrollo"
+  },
+  "proyectos": {
+    "ticketdesk": {
+      "resumen": "El soporte ordenado por quién está esperando.",
+      "detalle": "Cuando los reclamos se acumulan, cuesta ver cuál va primero. TicketDesk ordena la cola por el tiempo sin respuesta, contra el plazo de cada prioridad: de 1 hora para una crítica a 3 días para una baja.",
+      "puntos": [
+        "Tres roles: el cliente carga, el técnico resuelve y el admin supervisa.",
+        "Si dos personas editan el mismo ticket, la segunda recibe un aviso en lugar de pisar a la primera.",
+        "Pruebas contra un SQL Server real y CI con GitHub Actions."
+      ],
+      "stack": "Angular 22, TypeScript, .NET 10, SQL Server y Docker",
+      "contexto": "Proyecto propio"
+    },
+    "orquesta": {
+      "resumen": "Un agente escribe, otro audita y vos decidís.",
+      "detalle": "App de escritorio para trabajar con varios agentes de Claude Code a la vez, sin perder el control de lo que entra al proyecto.",
+      "puntos": [
+        "Cada agente corre en su propia copia del repositorio.",
+        "Un segundo agente revisa lo que escribió el primero.",
+        "Nada llega a tu rama sin que aceptes el cambio."
+      ],
+      "stack": "Tauri, Rust, React y Monaco",
+      "contexto": "Proyecto propio, en construcción. La captura es del prototipo"
+    },
+    "yumetrack": {
+      "resumen": "Una red social para llevar tu anime y tu manga.",
+      "detalle": "Listas con progreso y puntaje, reseñas, likes, comentarios, seguidores y notificaciones.",
+      "puntos": [
+        "El catálogo viene de la API de Kitsu.",
+        "Cada usuario arma su perfil y sigue a otros."
+      ],
+      "stack": "React, Tailwind, .NET, EF Core y PostgreSQL",
+      "contexto": "Proyecto propio"
+    }
+  },
+  "otros": {
+    "odoo": "lee un mensaje escrito como venga y carga el cliente en Odoo. Python y LangChain.",
+    "armaf5": "arma dos equipos de fútbol 5 parejos. React, Node.js, Prisma y PostgreSQL.",
+    "canchaya": "reserva de canchas, con roles de usuario. React y Node.js."
+  },
+  "stackTitulo": "Mi stack",
+  "stackAyuda": "Tocá un sticker de la compu o un nombre de la lista y te digo dónde lo usé.",
+  "tecnologias": {
+    "react": "Con React hice las pantallas de estos proyectos.",
+    "ts": "Con TypeScript está escrito el front de TicketDesk.",
+    "net": "Las APIs de estos proyectos, con EF Core para los datos.",
+    "cs": "El lenguaje con el que escribo el servidor.",
+    "angular": "La interfaz de TicketDesk, con sus tres roles.",
+    "tailwind": "Los estilos de YumeTrack.",
+    "node": "Lo usé en ArmaF5 y CanchaYa, dos proyectos de fútbol 5.",
+    "python": "Odoo AI Agent: lee un mensaje y carga el cliente en Odoo.",
+    "postgres": "La base de datos de YumeTrack, y la que uso en AlaskNet.",
+    "docker": "Para que corra igual en mi PC y en el servidor. También lo uso en AlaskNet.",
+    "sql": "La base de TicketDesk. También lo usé en FIWO Agency.",
+    "azure": "Despliegue continuo en FIWO Agency.",
+    "rust": "La parte nativa de Orquesta, con Tauri.",
+    "three": "En el trabajo hice un configurador 3D que corre en el navegador.",
+    "git": "Versiono con Git. En TicketDesk, GitHub Actions corre las pruebas."
+  },
+  "grupos": {
+    "pantallas": {
+      "titulo": "Pantallas",
+      "nota": "También JavaScript."
+    },
+    "servidor": {
+      "titulo": "Servidor y datos",
+      "nota": "También EF Core, Prisma y APIs REST con JWT."
+    },
+    "infraestructura": {
+      "titulo": "Infraestructura",
+      "nota": "También VPS, routing, switching y redes LAN y WAN, que son parte de mi trabajo en AlaskNet."
+    }
+  },
+  "sobremi": {
+    "titulo": "Primero entiendo el problema y después escribo código",
+    "texto": "Hago aplicaciones completas, y también instalo y mantengo las redes y los servidores donde corren. Busco la solución más simple que otra persona pueda mantener. Uso IA para ir más rápido, y reviso y corrijo lo que genera.",
+    "experiencia": [
+      {
+        "lugar": "AlaskNet, desde septiembre de 2026",
+        "puesto": "Desarrollador full stack y técnico en redes.",
+        "texto": "Sitios para clientes y los sistemas que tienen detrás, módulos internos con React, .NET, PostgreSQL y Docker, integraciones con Odoo, y redes, servidores y soporte."
+      },
+      {
+        "lugar": "FIWO Agency, febrero a julio de 2026",
+        "puesto": "Lead Developer en una startup.",
+        "texto": "Aplicaciones completas con React y ASP.NET Core, Clean Architecture, JWT, SQL Server y despliegue continuo en Azure."
+      },
+      {
+        "lugar": "UTN Rosario, 2023 a 2026",
+        "puesto": "Técnico Universitario en Programación.",
+        "texto": "Algoritmos, estructuras de datos, bases relacionales y análisis de sistemas."
+      }
+    ]
+  },
+  "contacto": {
+    "titulo": "Contame qué necesitás",
+    "texto": "Si buscás a alguien para tu equipo o tenés algo para construir, escribime.",
+    "copiar": "Copiar el mail",
+    "copiado": "Mail copiado",
+    "copiarAMano": "Copialo a mano",
+    "disponibilidad": "Disponibilidad full-time y presencial en Rosario. Licencia B1/B2, movilidad propia e inglés B2."
+  },
+  "cv": {
+    "titulo": "Currículum",
+    "bajar": "Bajar en PDF",
+    "puesto": "Desarrollador full stack, técnico en infraestructura y redes",
+    "perfilTitulo": "Perfil",
+    "perfil": "Desarrollador full stack con experiencia en interfaces con React y TypeScript, APIs en C#/.NET y Python, bases relacionales e infraestructura de redes. Refactorizo aplicaciones que ya existen y las llevo a producción. Uso IA para ir más rápido, y reviso y depuro el código que genera.",
+    "experienciaTitulo": "Experiencia",
+    "experiencia": [
+      {
+        "puesto": "AlaskNet, desarrollador de software y técnico en redes",
+        "fecha": "Septiembre de 2026 a hoy, Rosario",
+        "puntos": [
+          "Refactorización de proyectos con Clean Architecture y despliegue a producción.",
+          "Aplicaciones web y módulos internos con React, .NET 10, PostgreSQL y Docker.",
+          "Despliegue, monitoreo y soporte de redes, servidores y hardware."
+        ]
+      },
+      {
+        "puesto": "FIWO Agency, Lead Developer",
+        "fecha": "Febrero a julio de 2026, Rosario",
+        "puntos": [
+          "Aplicaciones completas con React y ASP.NET Core, con Clean Architecture.",
+          "Seguridad con JWT, EF Core y SQL Server, y despliegue continuo en Azure."
+        ]
+      },
+      {
+        "puesto": "Gigot, administración y control de datos",
+        "fecha": "2024 a 2026, Rosario",
+        "puntos": [
+          "Auditoría de datos operativos y de facturación, y digitalización de procesos internos."
+        ]
+      }
+    ],
+    "habilidadesTitulo": "Habilidades",
+    "habilidades": [
+      "React, TypeScript, JavaScript, Tailwind CSS",
+      "C#, ASP.NET Core, Python, APIs REST, EF Core, JWT",
+      "PostgreSQL, SQL Server",
+      "Azure, Vercel, Supabase, Docker, Git",
+      "Routing, switching, LAN y WAN, servidores",
+      "Integración de LLM y modelos locales con Ollama"
+    ],
+    "educacionTitulo": "Educación",
+    "titulacion": "Técnico Universitario en Programación",
+    "universidad": "UTN, Facultad Regional Rosario, 2023 a 2026",
+    "idiomas": "Español nativo e inglés B2. Scrum y Kanban."
+  }
+}

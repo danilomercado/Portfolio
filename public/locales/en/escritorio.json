@@ -1,0 +1,184 @@
+{
+  "bajada": "Full stack developer and network technician in Rosario, Argentina",
+  "principal": "Main",
+  "volver": "Back to the desk",
+  "cerrar": "Close",
+  "verCv": "View my CV",
+  "verDeDia": "Day view",
+  "verDeNoche": "Night view",
+  "prenderVelador": "Turn the lamp on",
+  "apagarVelador": "Turn the lamp off",
+  "cambiarIdioma": "Cambiar a español",
+  "imagenCv": "cv-en",
+  "escribime": "Write to me",
+  "otroProyecto": "Another project",
+  "munecos": "YumeTrack, my anime network",
+  "altMesa": "Danilo's desk: two monitors, one of them vertical, a red lamp, keyboard, mouse, mate, microphone and a computer covered in stickers of the technologies he uses. Two anime figures sit on top and a framed photo of him hangs on the wall",
+  "secciones": {
+    "proyectos": "Projects",
+    "stack": "Stack",
+    "sobremi": "About me",
+    "contacto": "Contact"
+  },
+  "indice": {
+    "proyectos": "TicketDesk, Orquesta and YumeTrack",
+    "stack": "React, .NET, SQL, Docker and more",
+    "sobremi": "Who I am and where I've worked",
+    "contacto": "Email, LinkedIn and GitHub"
+  },
+  "siguiente": "See the next one",
+  "tambienHice": "I also built",
+  "links": {
+    "codigo": "Read the code",
+    "demo": "Try the demo",
+    "desarrollo": "Follow its progress"
+  },
+  "proyectos": {
+    "ticketdesk": {
+      "resumen": "Support, sorted by who is waiting.",
+      "detalle": "When requests pile up, it's hard to see which one goes first. TicketDesk sorts the queue by time without a reply, against the deadline of each priority: from 1 hour for a critical one to 3 days for a low one.",
+      "puntos": [
+        "Three roles: the customer reports, the technician solves and the admin supervises.",
+        "If two people edit the same ticket, the second one gets a warning instead of overwriting the first.",
+        "Tests against a real SQL Server, and CI with GitHub Actions."
+      ],
+      "stack": "Angular 22, TypeScript, .NET 10, SQL Server and Docker",
+      "contexto": "Personal project"
+    },
+    "orquesta": {
+      "resumen": "One agent writes, another audits, and you decide.",
+      "detalle": "A desktop app for working with several Claude Code agents at once, without losing control of what goes into the project.",
+      "puntos": [
+        "Each agent runs in its own copy of the repository.",
+        "A second agent reviews what the first one wrote.",
+        "Nothing reaches your branch until you accept the change."
+      ],
+      "stack": "Tauri, Rust, React and Monaco",
+      "contexto": "Personal project, in progress. The screenshot shows the prototype"
+    },
+    "yumetrack": {
+      "resumen": "A social network to keep track of your anime and manga.",
+      "detalle": "Lists with progress and scores, reviews, likes, comments, followers and notifications.",
+      "puntos": [
+        "The catalogue comes from the Kitsu API.",
+        "Each user builds a profile and follows others."
+      ],
+      "stack": "React, Tailwind, .NET, EF Core and PostgreSQL",
+      "contexto": "Personal project"
+    }
+  },
+  "otros": {
+    "odoo": "reads a free-form message and creates the customer in Odoo. Python and LangChain.",
+    "armaf5": "splits players into two even five-a-side teams. React, Node.js, Prisma and PostgreSQL.",
+    "canchaya": "football pitch bookings, with user roles. React and Node.js."
+  },
+  "stackTitulo": "My stack",
+  "stackAyuda": "Pick a sticker on the computer or a name from the list and I'll tell you where I used it.",
+  "tecnologias": {
+    "react": "I built the interfaces of these projects with React.",
+    "ts": "The TicketDesk front end is written in TypeScript.",
+    "net": "The APIs of these projects, with EF Core for the data.",
+    "cs": "The language I write the server side in.",
+    "angular": "The TicketDesk interface, with its three roles.",
+    "tailwind": "The styles of YumeTrack.",
+    "node": "I used it in ArmaF5 and CanchaYa, two football projects.",
+    "python": "Odoo AI Agent: reads a message and creates the customer in Odoo.",
+    "postgres": "The YumeTrack database, and the one I use at AlaskNet.",
+    "docker": "So it runs the same on my PC and on the server. I also use it at AlaskNet.",
+    "sql": "The TicketDesk database. I also used it at FIWO Agency.",
+    "azure": "Continuous deployment at FIWO Agency.",
+    "rust": "The native side of Orquesta, with Tauri.",
+    "three": "At work I built a 3D configurator that runs in the browser.",
+    "git": "I use Git for version control. In TicketDesk, GitHub Actions runs the tests."
+  },
+  "grupos": {
+    "pantallas": {
+      "titulo": "Interfaces",
+      "nota": "JavaScript too."
+    },
+    "servidor": {
+      "titulo": "Server and data",
+      "nota": "Also EF Core, Prisma and REST APIs with JWT."
+    },
+    "infraestructura": {
+      "titulo": "Infrastructure",
+      "nota": "Also VPS, routing, switching and LAN and WAN networks, which are part of my job at AlaskNet."
+    }
+  },
+  "sobremi": {
+    "titulo": "First I understand the problem, then I write code",
+    "texto": "I build complete applications, and I also install and maintain the networks and servers they run on. I look for the simplest solution someone else can maintain. I use AI to move faster, and I review and fix what it generates.",
+    "experiencia": [
+      {
+        "lugar": "AlaskNet, since September 2026",
+        "puesto": "Full stack developer and network technician.",
+        "texto": "Client websites and the systems behind them, internal modules with React, .NET, PostgreSQL and Docker, Odoo integrations, and networks, servers and support."
+      },
+      {
+        "lugar": "FIWO Agency, February to July 2026",
+        "puesto": "Lead Developer at a startup.",
+        "texto": "Complete applications with React and ASP.NET Core, Clean Architecture, JWT, SQL Server and continuous deployment on Azure."
+      },
+      {
+        "lugar": "UTN Rosario, 2023 to 2026",
+        "puesto": "University Technician in Programming.",
+        "texto": "Algorithms, data structures, relational databases and systems analysis."
+      }
+    ]
+  },
+  "contacto": {
+    "titulo": "Tell me what you need",
+    "texto": "If you're looking for someone for your team or have something to build, write to me.",
+    "copiar": "Copy the email",
+    "copiado": "Email copied",
+    "copiarAMano": "Copy it by hand",
+    "disponibilidad": "Available full-time and on site in Rosario. B1/B2 driving licence, own transport and B2 English."
+  },
+  "cv": {
+    "titulo": "Résumé",
+    "bajar": "Download PDF (Spanish)",
+    "puesto": "Full stack developer, infrastructure and network technician",
+    "perfilTitulo": "Profile",
+    "perfil": "Full stack developer with experience in React and TypeScript interfaces, C#/.NET and Python APIs, relational databases and network infrastructure. I refactor existing applications and take them to production. I use AI to move faster, and I review and debug the code it generates.",
+    "experienciaTitulo": "Experience",
+    "experiencia": [
+      {
+        "puesto": "AlaskNet, software developer and network technician",
+        "fecha": "September 2026 to present, Rosario",
+        "puntos": [
+          "Refactoring projects with Clean Architecture and deploying them to production.",
+          "Web applications and internal modules with React, .NET 10, PostgreSQL and Docker.",
+          "Deployment, monitoring and support of networks, servers and hardware."
+        ]
+      },
+      {
+        "puesto": "FIWO Agency, Lead Developer",
+        "fecha": "February to July 2026, Rosario",
+        "puntos": [
+          "Complete applications with React and ASP.NET Core, with Clean Architecture.",
+          "Security with JWT, EF Core and SQL Server, and continuous deployment on Azure."
+        ]
+      },
+      {
+        "puesto": "Gigot, administration and data control",
+        "fecha": "2024 to 2026, Rosario",
+        "puntos": [
+          "Auditing operational and billing data, and digitising internal processes."
+        ]
+      }
+    ],
+    "habilidadesTitulo": "Skills",
+    "habilidades": [
+      "React, TypeScript, JavaScript, Tailwind CSS",
+      "C#, ASP.NET Core, Python, REST APIs, EF Core, JWT",
+      "PostgreSQL, SQL Server",
+      "Azure, Vercel, Supabase, Docker, Git",
+      "Routing, switching, LAN and WAN, servers",
+      "LLM integration and local models with Ollama"
+    ],
+    "educacionTitulo": "Education",
+    "titulacion": "University Technician in Programming",
+    "universidad": "UTN, Rosario Regional Faculty, 2023 to 2026",
+    "idiomas": "Native Spanish and B2 English. Scrum and Kanban."
+  }
+}
