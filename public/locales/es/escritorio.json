@@ -20,12 +20,6 @@
     "sobremi": "Sobre mí",
     "contacto": "Contacto"
   },
-  "indice": {
-    "proyectos": "TicketDesk, Orquesta y YumeTrack",
-    "stack": "React, .NET, SQL, Docker y más",
-    "sobremi": "Quién soy y dónde trabajé",
-    "contacto": "Mail, LinkedIn y GitHub"
-  },
   "siguiente": "Ver el siguiente",
   "tambienHice": "También hice",
   "links": {

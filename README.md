@@ -31,6 +31,10 @@ Los textos están en `public/locales/es/escritorio.json` y `public/locales/en/es
 2. Agregarlo a `PROYECTOS` en `proyectos.js`.
 3. Escribir sus textos en los dos idiomas, con el mismo `id`.
 
+## Compu y celular
+
+Hay dos renders del mismo cuarto. En pantallas anchas los objetos van uno al lado del otro. En celular y tablet parados están acomodados en profundidad, para que se vean grandes. `ESCENAS`, en `geometria.js`, tiene las medidas de las dos.
+
 ## Si cambia el render
 
-Los porcentajes de `geometria.js` y de `tecnologias.js` salen de la imagen. Si un objeto se mueve de lugar, hay que actualizarlos.
+Los porcentajes de `geometria.js` salen de la imagen. Si un objeto se mueve de lugar, hay que actualizarlos.

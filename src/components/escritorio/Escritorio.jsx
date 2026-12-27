@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 import "@fontsource-variable/gabarito";
 import "@fontsource-variable/albert-sans";
@@ -12,6 +12,14 @@ import { PROYECTOS, siguienteProyecto } from "./proyectos";
 import { useCamara } from "./useCamara";
 
 const SECCIONES = ["proyectos", "stack", "sobremi", "contacto"];
+// celular y tablet parados usan otra composición de la misma mesa
+const pantallaAlta = window.matchMedia("(max-aspect-ratio: 4/5)");
+const alCambiarPantalla = (avisar) => {
+  pantallaAlta.addEventListener("change", avisar);
+  return () => pantallaAlta.removeEventListener("change", avisar);
+};
+const useEscena = () => (useSyncExternalStore(alCambiarPantalla, () => pantallaAlta.matches) ? "alta" : "ancha");
+
 const esDeNoche = () => {
   const hora = new Date().getHours();
   return hora >= 20 || hora < 7;
@@ -21,6 +29,7 @@ const esDeNoche = () => {
 // "mesa" es el escritorio completo y las demás abren su panel.
 export default function Escritorio() {
   const { t, i18n } = useTranslation("escritorio");
+  const escena = useEscena();
   const [vista, setVista] = useState("mesa");
   const [noche, setNoche] = useState(esDeNoche);
   const [proyecto, setProyecto] = useState(PROYECTOS[0].id);
@@ -32,11 +41,11 @@ export default function Escritorio() {
   const mundo = useRef(null);
   const titulo = useRef(null);
   const tituloAlto = useRef(null);
-  const indice = useRef(null);
+  const barra = useRef(null);
   const cuerpoPanel = useRef(null);
   const volverA = useRef(null); // botón que abrió la sección, para devolverle el foco
-  const refs = useMemo(() => ({ cuarto, mundo, titulo, tituloAlto, indice }), []);
-  const { alMoverMouse, alSalirMouse } = useCamara(vista, refs);
+  const refs = useMemo(() => ({ cuarto, mundo, titulo, tituloAlto, barra }), []);
+  const { alMoverMouse, alSalirMouse } = useCamara(vista, escena, refs);
 
   const irA = useCallback(
     (nueva) => {
@@ -79,12 +88,13 @@ export default function Escritorio() {
     i18n.changeLanguage(otroIdioma);
   };
 
-  const clases = ["pagina", noche && "noche", vista !== "mesa" && "cerca"].filter(Boolean).join(" ");
+  const clases = ["pagina", escena === "alta" && "alta", noche && "noche", vista !== "mesa" && "cerca"].filter(Boolean).join(" ");
   return (
     <div className={clases} data-v={vista} onKeyDown={alTocarTecla}>
       <main inert={cvAbierto}>
         <div className="cuarto" ref={cuarto} onPointerMove={alMoverMouse} onPointerLeave={alSalirMouse}>
           <Mesa
+            escena={escena}
             refs={refs}
             noche={noche}
             proyecto={proyecto}
@@ -103,7 +113,7 @@ export default function Escritorio() {
 
         <div className="titulo-alto" ref={tituloAlto}>
           <div className="nombre" role="heading" aria-level="1">
-            Danilo Mercado
+            <span>Danilo</span> <span>Mercado</span>
           </div>
           <p>{t("bajada")}</p>
         </div>
@@ -135,11 +145,10 @@ export default function Escritorio() {
           </button>
         </nav>
 
-        <div className="indice" ref={indice}>
+        <div className="barra" ref={barra}>
           {SECCIONES.map((s) => (
             <button key={s} type="button" onClick={() => irA(s)}>
-              <b>{t(`secciones.${s}`)}</b>
-              <span>{t(`indice.${s}`)}</span>
+              {t(`secciones.${s}`)}
             </button>
           ))}
         </div>
