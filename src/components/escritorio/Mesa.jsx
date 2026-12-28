@@ -101,10 +101,10 @@ export default function Mesa({
               draggable="false"
             />
           )}
-          {alta && t("imagenCv") === "cv-en" && (
+          {alta && (
             <img
-              style={caja(lugar.cvEnIngles)}
-              src={img(`alto-cv-en-${luz}`)}
+              style={caja(lugar.cvDeCerca)}
+              src={img(`alto-${t("imagenCv")}-${luz}`)}
               alt=""
               fetchPriority={prioridad(luz)}
               draggable="false"
@@ -173,8 +173,10 @@ export default function Mesa({
       {entrada && (
         <Entrada
           escena={escena}
-          noche={noche}
+          noche={entrada === "apagando" ? !noche : noche}
+          esCambio={entrada === "apagando"}
           mundo={refs.mundo}
+          alApagar={alTocar.apagado}
           alMostrarMenu={() => alCambiarEntrada("menu")}
           alTerminar={() => alCambiarEntrada(null)}
         />

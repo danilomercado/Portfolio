@@ -389,6 +389,19 @@ body {
 .pantalla {
   position: absolute;
   overflow: hidden;
+  box-shadow: 0 0 0 1.5px #0d0d10; /* tapa el filo blanco de la pantalla que está en la imagen */
+  isolation: isolate; /* lo de adentro no pasa por delante de los muñequitos */
+}
+/* el vidrio: un reflejo muy suave y los bordes apenas más oscuros, para que no parezca una captura pegada */
+.pantalla::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(112deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 32%, transparent 32.5%),
+    radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(20, 14, 24, 0.13));
 }
 .pantalla img {
   position: absolute;
@@ -427,15 +440,13 @@ body {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 16px;
-  height: 16px;
-  margin: -8px;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px;
   border-radius: 50%;
-  background: #fff;
-  border: 5px solid #d4121f;
-  box-shadow:
-    0 0 0 4px rgba(255, 255, 255, 0.4),
-    0 2px 8px rgba(20, 10, 10, 0.45);
+  background: #d4121f;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 5px rgba(20, 10, 10, 0.5);
   transition:
     transform 0.2s cubic-bezier(0.23, 1, 0.32, 1),
     opacity 0.2s ease;
@@ -504,8 +515,13 @@ body {
   bottom: auto;
   top: calc(var(--py) + 1em);
 }
+/* de noche la luz de la pantalla se derrama sobre el marco y la pared */
 .noche .pantalla {
-  filter: brightness(0.93);
+  filter: brightness(0.9);
+  box-shadow:
+    0 0 0 1.5px #0d0d10,
+    0 0 0.5cqw rgba(214, 224, 255, 0.35),
+    0 0 4.5cqw rgba(190, 205, 255, 0.2);
 }
 .pagina.cerca .objeto {
   visibility: hidden;
@@ -884,13 +900,6 @@ body {
 .barra button:active {
   transform: scale(0.95);
 }
-.alta .objeto i {
-  width: 13px;
-  height: 13px;
-  margin: -6.5px;
-  border-width: 4px;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4);
-}
 .alta .objeto:focus-visible {
   outline: 3px solid var(--ac);
   outline-offset: 3px;
@@ -949,6 +958,7 @@ body {
 /* lo que asoma debajo de la mesa, en celular, se aclara junto con el cuarto */
 .cuarto:has(.entrada) {
   background: #07070b;
+  transition: background-color 0.35s ease;
 }
 .cuarto:has(.prendiendo) {
   background: #b9aea4;
@@ -977,12 +987,13 @@ body {
   }
 }
 .nav,
-.barra {
-  transition: opacity 0.6s ease;
+.barra,
+.titulo-alto {
+  transition: opacity 0.5s ease;
 }
 .a-oscuras :is(.nav, .barra, .titulo-alto) {
   opacity: 0;
-  visibility: hidden;
+  pointer-events: none;
 }
 /* Celulares muy angostos: la fila de botones tiene que entrar entera */
 @media (max-width: 350px) {

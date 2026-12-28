@@ -36,7 +36,7 @@ export default function Escritorio() {
   const [tecnologia, setTecnologia] = useState("react");
   const [resaltado, setResaltado] = useState("");
   const [cvAbierto, setCvAbierto] = useState(false);
-  const [entrada, setEntrada] = useState("a oscuras"); // después "menu" y, al final, null
+  const [entrada, setEntrada] = useState("a oscuras"); // después "menu" y, al final, null. "apagando": cambia la luz
 
   const cuarto = useRef(null);
   const mundo = useRef(null);
@@ -83,6 +83,16 @@ export default function Escritorio() {
     if (vista === "proyectos" && e.key === "ArrowRight") setProyecto((p) => siguienteProyecto(p));
     if (vista === "proyectos" && e.key === "ArrowLeft") setProyecto((p) => siguienteProyecto(p, -1));
   };
+  // sobre la mesa se apaga todo y se prende la otra luz; si no se la ve, cambia de una
+  const cambiarLuz = () => {
+    if (entrada) return;
+    if (vista !== "mesa" || reduceMovimiento()) setNoche((n) => !n);
+    else setEntrada("apagando");
+  };
+  const apagado = () => {
+    setNoche((n) => !n);
+    setEntrada("a oscuras");
+  };
   const otroIdioma = i18n.language.startsWith("en") ? "es" : "en";
   const cambiarIdioma = () => {
     localStorage.setItem("idioma", otroIdioma);
@@ -93,7 +103,7 @@ export default function Escritorio() {
     "pagina",
     escena === "alta" && "alta",
     noche && "noche",
-    entrada === "a oscuras" && "a-oscuras",
+    (entrada === "a oscuras" || entrada === "apagando") && "a-oscuras",
     vista !== "mesa" && "cerca",
   ]
     .filter(Boolean)
@@ -116,7 +126,8 @@ export default function Escritorio() {
               proyecto: verProyecto,
               otroProyecto: () => setProyecto((p) => siguienteProyecto(p)),
               tecnologia: setTecnologia,
-              luz: () => setNoche((n) => !n),
+              luz: cambiarLuz,
+              apagado,
               cv: () => setCvAbierto(true),
             }}
           />
@@ -145,7 +156,7 @@ export default function Escritorio() {
               {t(`secciones.${s}`)}
             </button>
           ))}
-          <button className="nav-boton" type="button" onClick={() => setNoche((n) => !n)}>
+          <button className="nav-boton" type="button" onClick={cambiarLuz}>
             {t(noche ? "verDeDia" : "verDeNoche")}
           </button>
           <button className="nav-boton" type="button" aria-label={t("cambiarIdioma")} onClick={cambiarIdioma}>

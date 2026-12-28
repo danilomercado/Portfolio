@@ -64,7 +64,7 @@ export const ESCENAS = {
       // recortes con más resolución, para los acercamientos
       cuadroDeCerca: [62.5, 46.5, 20, 13.5],
       pcDeCerca: [64, 61, 26, 20.5],
-      cvEnIngles: [12.5, 54, 18.5, 20.5],
+      cvDeCerca: [12.5, 54, 18.5, 23.5],
     },
     zonas: {
       pantalla: [31.313, 64.753, 28.813, 9.261],
