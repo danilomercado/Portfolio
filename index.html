@@ -9,106 +9,31 @@
     <meta name="description" content="Danilo Mercado, desarrollador full stack en Rosario, Argentina. Portfolio." />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Danilo Mercado | Full Stack Developer</title>
-    <!-- La entrada va escrita acá, y no en React, para que se vea antes de que baje el JavaScript -->
+    <!-- Mientras baja el JavaScript: pantalla negra, y ya se va pidiendo la primera imagen (el cuarto a oscuras) -->
     <style>
-      @property --luz {
-        syntax: "<length>";
-        inherits: false;
-        initial-value: 0px;
-      }
-      #entrada {
-        --luz: 0px;
-        --carga: 0;
+      #telon {
         position: fixed;
         inset: 0;
         z-index: 200;
-        display: grid;
-        place-items: center;
-        background: #14111a;
-      }
-      #entrada svg {
-        width: clamp(84px, 11vmin, 128px);
-        overflow: visible;
-      }
-      #entrada .contorno {
-        fill: #fff;
-        opacity: 0.12;
-      }
-      /* la D se llena de abajo hacia arriba con lo que ya bajó */
-      #entrada .lleno {
-        fill: #f6f3ee;
-        transform-box: fill-box;
-        clip-path: inset(calc(100% - var(--carga) * 100%) 0 0 0);
-        transition: clip-path 0.35s cubic-bezier(0.23, 1, 0.32, 1);
-      }
-      #entrada .pantallita {
-        fill: #e0202c;
-        opacity: 0.35;
-        animation: espera 1.1s ease-in-out infinite alternate;
-      }
-      @keyframes espera {
-        to {
-          opacity: 0.75;
-        }
-      }
-      #entrada .brillo {
-        fill: url(#brillo);
-        opacity: 0;
-      }
-      #entrada.lista .pantallita {
-        opacity: 1;
-        animation: none;
-        transition: opacity 0.12s ease;
-      }
-      #entrada.lista .brillo {
-        opacity: 1;
-        transition: opacity 0.2s ease;
-      }
-      #entrada.abierta {
-        --luz: var(--hasta);
+        background: #05060a;
         pointer-events: none;
-        -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), transparent calc(var(--luz) * 0.62), #000 var(--luz));
-        mask-image: radial-gradient(circle at var(--x) var(--y), transparent calc(var(--luz) * 0.62), #000 var(--luz));
-        transition: --luz 1.15s cubic-bezier(0.5, 0, 0.2, 1);
-      }
-      #entrada.abierta svg {
-        opacity: 0;
-        transform: scale(0.94);
-        transition:
-          opacity 0.25s ease,
-          transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
-      }
-      @media (prefers-reduced-motion: reduce) {
-        #entrada.abierta {
-          -webkit-mask-image: none;
-          mask-image: none;
-          opacity: 0;
-          transition: opacity 0.4s ease;
-        }
-        #entrada .pantallita {
-          animation: none;
-        }
-        #entrada.abierta svg {
-          transform: none;
-        }
+        transition: opacity 0.6s ease;
       }
     </style>
+    <script>
+      (function () {
+        var escena = matchMedia("(max-aspect-ratio: 4/5)").matches ? "alta" : "ancha";
+        var l = document.createElement("link");
+        l.rel = "preload";
+        l.as = "image";
+        l.fetchPriority = "high";
+        l.href = "/escritorio/entrada-" + escena + "-oscuro.webp";
+        document.head.appendChild(l);
+      })();
+    </script>
   </head>
   <body>
-    <div id="entrada" aria-hidden="true">
-      <svg viewBox="12 4 44 56">
-        <defs>
-          <radialGradient id="brillo">
-            <stop offset="0" stop-color="#ffb27a" stop-opacity="0.55" />
-            <stop offset="1" stop-color="#ffb27a" stop-opacity="0" />
-          </radialGradient>
-        </defs>
-        <circle class="brillo" cx="32" cy="36" r="72" />
-        <path class="contorno" d="M16 8h12a24 24 0 0 1 0 48H16z" />
-        <path class="lleno" d="M16 8h12a24 24 0 0 1 0 48H16z" />
-        <path class="pantallita" d="M20 36a12 12 0 0 1 24 0z" />
-      </svg>
-    </div>
+    <div id="telon" aria-hidden="true"></div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

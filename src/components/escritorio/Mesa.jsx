@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import Entrada from "./Entrada";
 import { ESCENAS, caja } from "./geometria";
 import { PROYECTOS } from "./proyectos";
 import { TECNOLOGIAS } from "./tecnologias";
@@ -10,7 +11,17 @@ const OBJETO_DE = { proyectos: "monitor", stack: "pc", sobremi: "cuadro", contac
 
 // La imagen del cuarto y, encima, lo que se toca. Hay una imagen de día y otra de noche:
 // la de noche está siempre arriba y al prender el velador solo cambia su opacidad.
-export default function Mesa({ escena, refs, noche, proyecto, tecnologia, resaltado, alTocar }) {
+export default function Mesa({
+  escena,
+  refs,
+  noche,
+  proyecto,
+  tecnologia,
+  resaltado,
+  entrada,
+  alCambiarEntrada,
+  alTocar,
+}) {
   const { t } = useTranslation("escritorio");
   const alta = escena === "alta";
   const { objetos: lugar, zonas, puntos } = ESCENAS[escena];
@@ -158,6 +169,16 @@ export default function Mesa({ escena, refs, noche, proyecto, tecnologia, resalt
           />
         ))}
       </div>
+
+      {entrada && (
+        <Entrada
+          escena={escena}
+          noche={noche}
+          mundo={refs.mundo}
+          alMostrarMenu={() => alCambiarEntrada("menu")}
+          alTerminar={() => alCambiarEntrada(null)}
+        />
+      )}
     </div>
   );
 }

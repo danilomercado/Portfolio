@@ -865,7 +865,9 @@ body {
   justify-content: space-between;
   background: var(--f);
   padding: 0.4em 0.7em calc(0.4em + env(safe-area-inset-bottom));
-  transition: background-color 0.4s ease;
+  transition:
+    background-color 0.4s ease,
+    opacity 0.6s ease;
 }
 .barra button {
   min-height: 48px;
@@ -926,6 +928,62 @@ body {
     padding-inline: 0.55em;
   }
 }
+/* La entrada (Entrada.jsx): renders con las luces apagadas, encima de todo el cuarto */
+.entrada {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+}
+.entrada img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+/* en compu incluyen la pared de más de los costados y de arriba */
+.pagina:not(.alta) .entrada img {
+  inset: auto auto 0 -30%;
+  width: 160%;
+  height: 170%;
+}
+/* lo que asoma debajo de la mesa, en celular, se aclara junto con el cuarto */
+.cuarto:has(.entrada) {
+  background: #07070b;
+}
+.cuarto:has(.prendiendo) {
+  background: #b9aea4;
+  transition: background-color 1.3s ease-in-out 0.4s;
+}
+.noche .cuarto:has(.prendiendo) {
+  background: #23243a;
+}
+/* la luz de espera del monitor late mientras se carga */
+.entrada i {
+  position: absolute;
+  width: 5cqw;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 60, 45, 0.95) 4%, rgba(255, 40, 30, 0.28) 14%, transparent 60%);
+  animation: espera 1s ease-in-out infinite alternate;
+}
+.entrada.prendiendo i {
+  opacity: 0;
+  animation: none;
+}
+@keyframes espera {
+  from {
+    opacity: 0.15;
+  }
+}
+.nav,
+.barra {
+  transition: opacity 0.6s ease;
+}
+.a-oscuras :is(.nav, .barra, .titulo-alto) {
+  opacity: 0;
+  visibility: hidden;
+}
 /* Celulares muy angostos: la fila de botones tiene que entrar entera */
 @media (max-width: 350px) {
   .alta .nav,
@@ -948,7 +1006,8 @@ body {
   .sticker::after {
     transition: none;
   }
-  .entra {
+  .entra,
+  .entrada i {
     animation: none;
   }
 }

@@ -10,7 +10,6 @@ import Logo from "./Logo";
 import { reduceMovimiento } from "./movimiento";
 import { PROYECTOS, siguienteProyecto } from "./proyectos";
 import { useCamara } from "./useCamara";
-import { useEntrada } from "./useEntrada";
 
 const SECCIONES = ["proyectos", "stack", "sobremi", "contacto"];
 // celular y tablet parados usan otra composición de la misma mesa
@@ -37,6 +36,7 @@ export default function Escritorio() {
   const [tecnologia, setTecnologia] = useState("react");
   const [resaltado, setResaltado] = useState("");
   const [cvAbierto, setCvAbierto] = useState(false);
+  const [entrada, setEntrada] = useState("a oscuras"); // después "menu" y, al final, null
 
   const cuarto = useRef(null);
   const mundo = useRef(null);
@@ -47,7 +47,6 @@ export default function Escritorio() {
   const volverA = useRef(null); // botón que abrió la sección, para devolverle el foco
   const refs = useMemo(() => ({ cuarto, mundo, titulo, tituloAlto, barra }), []);
   const { alMoverMouse, alSalirMouse } = useCamara(vista, escena, refs);
-  useEntrada(mundo, escena, noche);
 
   const irA = useCallback(
     (nueva) => {
@@ -90,7 +89,15 @@ export default function Escritorio() {
     i18n.changeLanguage(otroIdioma);
   };
 
-  const clases = ["pagina", escena === "alta" && "alta", noche && "noche", vista !== "mesa" && "cerca"].filter(Boolean).join(" ");
+  const clases = [
+    "pagina",
+    escena === "alta" && "alta",
+    noche && "noche",
+    entrada === "a oscuras" && "a-oscuras",
+    vista !== "mesa" && "cerca",
+  ]
+    .filter(Boolean)
+    .join(" ");
   return (
     <div className={clases} data-v={vista} onKeyDown={alTocarTecla}>
       <main inert={cvAbierto}>
@@ -102,6 +109,8 @@ export default function Escritorio() {
             proyecto={proyecto}
             tecnologia={tecnologia}
             resaltado={resaltado}
+            entrada={entrada}
+            alCambiarEntrada={setEntrada}
             alTocar={{
               seccion: irA,
               proyecto: verProyecto,
