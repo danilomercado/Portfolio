@@ -10,6 +10,7 @@ import Logo from "./Logo";
 import { reduceMovimiento } from "./movimiento";
 import { PROYECTOS, siguienteProyecto } from "./proyectos";
 import { useCamara } from "./useCamara";
+import { useEntrada } from "./useEntrada";
 
 const SECCIONES = ["proyectos", "stack", "sobremi", "contacto"];
 // celular y tablet parados usan otra composición de la misma mesa
@@ -46,6 +47,7 @@ export default function Escritorio() {
   const volverA = useRef(null); // botón que abrió la sección, para devolverle el foco
   const refs = useMemo(() => ({ cuarto, mundo, titulo, tituloAlto, barra }), []);
   const { alMoverMouse, alSalirMouse } = useCamara(vista, escena, refs);
+  useEntrada(mundo, escena, noche);
 
   const irA = useCallback(
     (nueva) => {

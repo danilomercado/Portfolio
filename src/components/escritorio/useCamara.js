@@ -52,6 +52,7 @@ export function useCamara(vista, escena, refs) {
     const ro = new ResizeObserver(() => encuadrar(true));
     ro.observe(refs.cuarto.current);
     ro.observe(refs.barra.current);
+    document.fonts.ready.then(() => encuadrar(true)); // el nombre se mide con su letra definitiva
     seguir.current = resorte((x, y) => {
       mouse.current = { x, y };
       if (vistaActual.current === "mesa" && !viajando.current) encuadrar(true);

@@ -389,7 +389,6 @@ body {
 .pantalla {
   position: absolute;
   overflow: hidden;
-  background: #fff;
 }
 .pantalla img {
   position: absolute;
@@ -399,10 +398,12 @@ body {
   object-fit: cover;
   object-position: top;
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0s linear 0.4s; /* la que sale espera abajo: así no se ve un fondo en el medio */
 }
 .pantalla img[data-on="true"] {
+  z-index: 1;
   opacity: 1;
+  transition: opacity 0.4s ease;
 }
 .objeto {
   position: absolute;

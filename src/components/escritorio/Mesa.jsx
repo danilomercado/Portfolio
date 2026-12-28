@@ -16,6 +16,9 @@ export default function Mesa({ escena, refs, noche, proyecto, tecnologia, resalt
   const { objetos: lugar, zonas, puntos } = ESCENAS[escena];
   const calidad = useImagenGrande(!alta) ? "-4k" : "";
 
+  // la luz que no se está viendo baja al final
+  const prioridad = (luz, normal = "auto") => ((luz === "noche") === noche ? normal : "low");
+
   const objetos = [
     { id: "cuadro", rotulo: t("secciones.sobremi"), tocar: () => alTocar.seccion("sobremi") },
     { id: "lampara", rotulo: t(noche ? "apagarVelador" : "prenderVelador"), tocar: alTocar.luz },
@@ -41,26 +44,60 @@ export default function Mesa({ escena, refs, noche, proyecto, tecnologia, resalt
         <div key={luz} className={`de-${luz}`}>
           {!alta && (
             <>
-              <img className="arriba" src={img(`arriba-${luz}`)} alt="" draggable="false" />
-              <img className="costado" src={img(`costado-izq-${luz}`)} alt="" draggable="false" />
-              <img className="costado derecho" src={img(`costado-der-${luz}`)} alt="" draggable="false" />
+              <img
+                className="arriba"
+                src={img(`arriba-${luz}`)}
+                alt=""
+                fetchPriority={prioridad(luz)}
+                draggable="false"
+              />
+              <img
+                className="costado"
+                src={img(`costado-izq-${luz}`)}
+                alt=""
+                fetchPriority={prioridad(luz)}
+                draggable="false"
+              />
+              <img
+                className="costado derecho"
+                src={img(`costado-der-${luz}`)}
+                alt=""
+                fetchPriority={prioridad(luz)}
+                draggable="false"
+              />
             </>
           )}
           <img
             className="render"
             src={img(alta ? `alto-${luz}` : `cuarto-${luz}${calidad}`)}
             alt={luz === "dia" ? t("altMesa") : ""}
+            fetchPriority={prioridad(luz, "high")}
             draggable="false"
           />
           <img
             style={caja(lugar.cuadroDeCerca)}
             src={img(alta ? `alto-cuadro-${luz}` : `cuadro-${luz}`)}
             alt=""
+            fetchPriority={prioridad(luz)}
             draggable="false"
           />
-          {alta && <img style={caja(lugar.pcDeCerca)} src={img(`alto-pc-${luz}`)} alt="" draggable="false" />}
+          {alta && (
+            <img
+              style={caja(lugar.pcDeCerca)}
+              src={img(`alto-pc-${luz}`)}
+              alt=""
+              fetchPriority={prioridad(luz)}
+              draggable="false"
+            />
+          )}
           {alta && t("imagenCv") === "cv-en" && (
-            <img style={caja(lugar.cvEnIngles)} src={img(`alto-cv-en-${luz}`)} alt="" draggable="false" />
+            <img
+              style={caja(lugar.cvEnIngles)}
+              src={img(`alto-cv-en-${luz}`)}
+              alt=""
+              fetchPriority={prioridad(luz)}
+              draggable="false"
+            />
           )}
         </div>
       ))}
@@ -101,7 +138,7 @@ export default function Mesa({ escena, refs, noche, proyecto, tecnologia, resalt
           aria-label={rotulo}
           onClick={tocar}
         >
-          {!alta && <img src={img(`borde-${id}`)} alt="" draggable="false" />}
+          {!alta && <img src={img(`borde-${id}`)} alt="" fetchPriority="low" draggable="false" />}
           {puntos[id] && <i style={{ left: `${puntos[id][0]}%`, top: `${puntos[id][1]}%` }} />}
           <span aria-hidden="true">{rotulo}</span>
         </button>
@@ -134,6 +171,7 @@ function useImagenGrande(hacerlo) {
     const id = setTimeout(() => {
       const bajar = (nombre) => {
         const i = new Image();
+        i.fetchPriority = "low";
         i.src = img(nombre);
         return i.decode();
       };
