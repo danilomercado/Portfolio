@@ -32,6 +32,15 @@ export default function Panel({ ref, vista, secciones, irA, ...resto }) {
   );
 }
 
+const Lista = ({ puntos }) => (
+  <ul className="lista">
+    {puntos.map((p) => (
+      <li key={p}>{p}</li>
+    ))}
+  </ul>
+);
+
+// Un proyecto puede tener "puntos" sueltos o, si hace muchas cosas, "secciones" con sus puntos.
 function Proyectos({ proyecto, elegirProyecto }) {
   const { t } = useTranslation("escritorio");
   const { id, nombre, links } = PROYECTOS.find((p) => p.id === proyecto);
@@ -55,12 +64,15 @@ function Proyectos({ proyecto, elegirProyecto }) {
       <article className="entra" key={id}>
         <h2>{nombre}</h2>
         <p className="destacado">{texto.resumen}</p>
+        {texto.nota && <p className="calificacion">{texto.nota}</p>}
         <p>{texto.detalle}</p>
-        <ul className="lista">
-          {texto.puntos.map((p) => (
-            <li key={p}>{p}</li>
-          ))}
-        </ul>
+        {texto.puntos && <Lista puntos={texto.puntos} />}
+        {texto.secciones?.map((s) => (
+          <div className="grupo" key={s.titulo}>
+            <h3>{s.titulo}</h3>
+            <Lista puntos={s.puntos} />
+          </div>
+        ))}
         <p>
           <b>{texto.stack}.</b>
           <br />

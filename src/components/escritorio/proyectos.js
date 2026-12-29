@@ -2,6 +2,12 @@
 // Para sumar uno: agregalo acá, poné la captura en public/escritorio y sus textos en los dos idiomas.
 export const PROYECTOS = [
   {
+    id: "jornada",
+    nombre: "Jornada",
+    imagen: "/escritorio/proyecto-jornada.webp",
+    links: [{ texto: "demo", url: "https://plataforma-autogestion-web.vercel.app/login" }],
+  },
+  {
     id: "ticketdesk",
     nombre: "TicketDesk",
     imagen: "/escritorio/proyecto-ticketdesk.webp",

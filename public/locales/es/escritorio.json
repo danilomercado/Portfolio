@@ -28,6 +28,47 @@
     "desarrollo": "Seguir el desarrollo"
   },
   "proyectos": {
+    "jornada": {
+      "resumen": "Horas y sueldos para pymes, del fichaje al recibo.",
+      "nota": "Nota: 9 de 10. Trabajo final de la UTN, hecho entre tres.",
+      "detalle": "El empleado ficha, el administrador aprueba y el sistema liquida el mes. Sirve para varias empresas a la vez, y cada una ve solo sus datos.",
+      "secciones": [
+        {
+          "titulo": "Fichaje y horas",
+          "puntos": [
+            "Se ficha desde el celular con un QR que cambia cada 30 segundos y no se puede usar dos veces.",
+            "También se cargan horas a mano, con un motivo. El administrador las aprueba o las rechaza.",
+            "Hay un tope de horas por día, y los feriados y fines de semana se pagan con su propio valor."
+          ]
+        },
+        {
+          "titulo": "Sueldos",
+          "puntos": [
+            "El mes se simula antes de cerrarlo, y un cierre se puede anular.",
+            "Calcula antigüedad, horas extra, descuentos, aportes y aguinaldo, con conceptos que configura cada empresa.",
+            "Cada jornada guarda el valor hora de ese día: un aumento no cambia lo ya trabajado.",
+            "Genera el recibo en PDF, que el empleado acepta en línea, y el archivo de pagos para el banco."
+          ]
+        },
+        {
+          "titulo": "Licencias y vacaciones",
+          "puntos": [
+            "El empleado pide vacaciones o licencias por enfermedad o estudio, y sigue su saldo de días según la antigüedad.",
+            "Un día de licencia no se puede cobrar también como trabajado."
+          ]
+        },
+        {
+          "titulo": "Control y seguridad",
+          "puntos": [
+            "Tres roles: empleado, administrador de la empresa y administrador general, que entra con doble factor.",
+            "Estadísticas de horas y costos, avisos e historial de cada cambio del valor hora.",
+            "Bloqueo por intentos fallidos, secretos cifrados y 219 pruebas automáticas."
+          ]
+        }
+      ],
+      "stack": "React, Tailwind, .NET 10, EF Core, PostgreSQL y Docker",
+      "contexto": "La captura usa datos de prueba"
+    },
     "ticketdesk": {
       "resumen": "El soporte ordenado por quién está esperando.",
       "detalle": "Cuando los reclamos se acumulan, cuesta ver cuál va primero. TicketDesk ordena la cola por el tiempo sin respuesta, contra el plazo de cada prioridad: de 1 hora para una crítica a 3 días para una baja.",
@@ -74,10 +115,10 @@
     "net": "Las APIs de estos proyectos, con EF Core para los datos.",
     "cs": "El lenguaje con el que escribo el servidor.",
     "angular": "La interfaz de TicketDesk, con sus tres roles.",
-    "tailwind": "Los estilos de YumeTrack.",
+    "tailwind": "Los estilos de Jornada y YumeTrack.",
     "node": "Lo usé en ArmaF5 y CanchaYa, dos proyectos de fútbol 5.",
     "python": "Odoo AI Agent: lee un mensaje y carga el cliente en Odoo.",
-    "postgres": "La base de datos de YumeTrack, y la que uso en AlaskNet.",
+    "postgres": "La base de datos de Jornada y YumeTrack, y la que uso en AlaskNet.",
     "docker": "Para que corra igual en mi PC y en el servidor. También lo uso en AlaskNet.",
     "sql": "La base de TicketDesk. También lo usé en FIWO Agency.",
     "azure": "Despliegue continuo en FIWO Agency.",

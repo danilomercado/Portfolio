@@ -28,6 +28,47 @@
     "desarrollo": "Follow its progress"
   },
   "proyectos": {
+    "jornada": {
+      "resumen": "Hours and payroll for small businesses, from clock-in to payslip.",
+      "nota": "Grade: 9 out of 10. Final degree project at UTN, built by a team of three.",
+      "detalle": "Employees clock in, the manager approves and the system runs the monthly payroll. It serves several companies at once, and each one only sees its own data.",
+      "secciones": [
+        {
+          "titulo": "Clock-in and hours",
+          "puntos": [
+            "Employees clock in from their phone with a QR code that changes every 30 seconds and can't be used twice.",
+            "Hours can also be entered by hand, with a reason. The manager approves or rejects them.",
+            "There is a daily hour limit, and holidays and weekends are paid at their own rate."
+          ]
+        },
+        {
+          "titulo": "Payroll",
+          "puntos": [
+            "The month can be simulated before closing it, and a closed month can be voided.",
+            "It calculates seniority, overtime, deductions, contributions and the 13th salary, with items each company sets up.",
+            "Each workday keeps that day's hourly rate, so a raise doesn't change what was already worked.",
+            "It creates the PDF payslip, which the employee accepts online, and the payment file for the bank."
+          ]
+        },
+        {
+          "titulo": "Leave and holidays",
+          "puntos": [
+            "Employees request holidays, sick leave or study leave, and track their remaining days based on seniority.",
+            "A day on leave can't also be paid as a day worked."
+          ]
+        },
+        {
+          "titulo": "Control and security",
+          "puntos": [
+            "Three roles: employee, company manager and general administrator, who signs in with two-factor authentication.",
+            "Statistics on hours and costs, alerts, and a history of every hourly rate change.",
+            "Lockout after failed attempts, encrypted secrets and 219 automated tests."
+          ]
+        }
+      ],
+      "stack": "React, Tailwind, .NET 10, EF Core, PostgreSQL and Docker",
+      "contexto": "The screenshot uses test data"
+    },
     "ticketdesk": {
       "resumen": "Support, sorted by who is waiting.",
       "detalle": "When requests pile up, it's hard to see which one goes first. TicketDesk sorts the queue by time without a reply, against the deadline of each priority: from 1 hour for a critical one to 3 days for a low one.",
@@ -74,10 +115,10 @@
     "net": "The APIs of these projects, with EF Core for the data.",
     "cs": "The language I write the server side in.",
     "angular": "The TicketDesk interface, with its three roles.",
-    "tailwind": "The styles of YumeTrack.",
+    "tailwind": "The styles of Jornada and YumeTrack.",
     "node": "I used it in ArmaF5 and CanchaYa, two football projects.",
     "python": "Odoo AI Agent: reads a message and creates the customer in Odoo.",
-    "postgres": "The YumeTrack database, and the one I use at AlaskNet.",
+    "postgres": "The Jornada and YumeTrack database, and the one I use at AlaskNet.",
     "docker": "So it runs the same on my PC and on the server. I also use it at AlaskNet.",
     "sql": "The TicketDesk database. I also used it at FIWO Agency.",
     "azure": "Continuous deployment at FIWO Agency.",
